@@ -20,16 +20,16 @@ body.light{
 }
 *{box-sizing:border-box}
 html,body{height:100%}
-body{margin:0;font-family:'Rubik',system-ui,-apple-system,'Segoe UI',Tahoma,Arial,sans-serif;background:var(--bg);color:var(--text);overflow:hidden}
+body{margin:0;font-family:'Rubik',system-ui,-apple-system,'Segoe UI',Tahoma,Arial,sans-serif;background:#0e0f14;background:var(--bg);color:#eceef6;color:var(--text);overflow:hidden}
 button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
 input,textarea,select{font-family:inherit;color:inherit}
 ::-webkit-scrollbar{width:6px;height:6px}
 ::-webkit-scrollbar-thumb{background:var(--surface-3);border-radius:99px}
 .grad-text{background:linear-gradient(90deg,#a78bfa,#60a5fa 45%,#2dd4bf);-webkit-background-clip:text;background-clip:text;color:transparent}
 .grad-bg{background:linear-gradient(120deg,#8b5cf6,#3b82f6 55%,#2dd4bf)}
-#app{display:flex;height:100dvh}
+#app{display:flex;height:100vh;height:100dvh}
 /* Sidebar */
-#sidebar{width:292px;flex-shrink:0;background:var(--bg-soft);border-inline-end:1px solid var(--border);display:flex;flex-direction:column;z-index:40}
+#sidebar{width:292px;flex-shrink:0;background:#12131b;background:var(--bg-soft);border-left:1px solid rgba(255,255,255,.08);border-inline-end:1px solid var(--border);display:flex;flex-direction:column;z-index:40}
 .brand{display:flex;align-items:center;gap:10px;padding:18px 18px 8px}
 .brand .name{font-size:21px;font-weight:800;letter-spacing:.2px}
 .brand .tag{font-size:11.5px;color:var(--dim)}
@@ -126,9 +126,9 @@ body.light .chip.on{color:#6d28d9}
 #sendBtn:disabled{opacity:.35;cursor:default}
 .hint{text-align:center;color:var(--faint);font-size:12px;margin-top:9px}
 /* Modal */
-.overlay{position:fixed;inset:0;background:rgba(5,6,10,.62);backdrop-filter:blur(4px);z-index:80;display:none;align-items:center;justify-content:center;padding:16px}
+.overlay{position:fixed;top:0;right:0;bottom:0;left:0;inset:0;background:rgba(5,6,10,.62);backdrop-filter:blur(4px);z-index:80;display:none;align-items:center;justify-content:center;padding:16px}
 .overlay.open{display:flex}
-.modal{background:var(--surface);border:1px solid var(--border);border-radius:26px;width:min(560px,100%);max-height:92dvh;overflow-y:auto;padding:26px;box-shadow:var(--shadow);animation:rise .3s both}
+.modal{background:#171922;background:var(--surface);border:1px solid var(--border);border-radius:26px;width:min(560px,100%);max-height:92vh;max-height:92dvh;overflow-y:auto;padding:26px;box-shadow:var(--shadow);animation:rise .3s both}
 .modal h2{margin:0 0 4px;font-size:21px}
 .modal .sub{color:var(--dim);font-size:14px;line-height:1.7;margin-bottom:18px}
 .field{margin-bottom:16px}
@@ -181,11 +181,11 @@ hr.sep{border:none;border-top:1px solid var(--border);margin:20px 0}
 #toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--surface-3);color:var(--text);padding:12px 20px;border-radius:14px;font-size:14px;font-weight:600;opacity:0;pointer-events:none;transition:.3s;z-index:120;box-shadow:var(--shadow);max-width:92vw;text-align:center}
 #toast.show{opacity:1;transform:translateX(-50%)}
 /* Login (local account + Google via Supabase Auth) */
-#authOverlay{position:fixed;inset:0;z-index:100;overflow-y:auto;display:flex;padding:22px 16px;
+#authOverlay{position:fixed;top:0;right:0;bottom:0;left:0;inset:0;z-index:100;overflow-y:auto;display:flex;padding:22px 16px;
   background:radial-gradient(560px 320px at 85% -60px,rgba(139,92,246,.28),transparent 65%),radial-gradient(520px 300px at 8% -40px,rgba(45,212,191,.15),transparent 65%),radial-gradient(700px 420px at 50% 115%,rgba(59,130,246,.14),transparent 65%),var(--bg)}
 body.authed #authOverlay{display:none}
 body:not(.authed) #app{visibility:hidden}
-.authCard{margin:auto;width:min(440px,100%);background:var(--surface);border:1px solid var(--border);border-radius:28px;padding:32px 28px 26px;box-shadow:var(--shadow);animation:rise .45s cubic-bezier(.22,1,.36,1) both}
+.authCard{margin:auto;width:min(440px,100%);background:#171922;background:var(--surface);border:1px solid var(--border);border-radius:28px;padding:32px 28px 26px;box-shadow:var(--shadow);animation:rise .45s cubic-bezier(.22,1,.36,1) both}
 .authCard .authBrand{text-align:center;margin-bottom:22px}
 .authCard .authBrand h1{margin:12px 0 2px;font-size:30px;font-weight:800}
 .authCard .authBrand p{margin:0;color:var(--dim);font-size:14.5px;line-height:1.7}
@@ -239,15 +239,639 @@ html[dir="rtl"] .userMeta .uEmail{text-align:right}
 #guestAccountBtn{display:none;align-items:center;justify-content:center;gap:8px;width:100%;padding:12px;border-radius:13px;font-size:14.5px;font-weight:800;color:var(--accent-3);background:rgba(45,212,191,.1);border:1px solid rgba(45,212,191,.45)}
 #guestAccountBtn:hover{background:rgba(45,212,191,.2)}
 @media (max-width:820px){
-  #sidebar{position:fixed;top:0;bottom:0;inset-inline-start:0;transform:translateX(105%);visibility:hidden;transition:transform .32s cubic-bezier(.22,1,.36,1),visibility 0s .32s;box-shadow:var(--shadow)}
+  #sidebar{position:fixed;top:0;bottom:0;right:0;inset-inline-start:0;transform:translateX(105%);visibility:hidden;transition:transform .32s cubic-bezier(.22,1,.36,1),visibility 0s .32s;box-shadow:var(--shadow)}
   html[dir="ltr"] #sidebar{transform:translateX(-105%)}
   #sidebar.open{transform:none;visibility:visible;transition:transform .32s cubic-bezier(.22,1,.36,1)}
   #menuBtn{display:inline-flex}
-  #scrim{position:fixed;inset:0;background:rgba(5,6,10,.55);z-index:39;display:none}
+  #scrim{position:fixed;top:0;right:0;bottom:0;left:0;inset:0;background:rgba(5,6,10,.55);z-index:39;display:none}
   #scrim.open{display:block}
   .bubble{max-width:92%}
 }
+.jsStatus{display:flex;align-items:center;justify-content:center;gap:8px;font-size:12.5px;font-weight:700;color:var(--dim);margin:0 0 16px;text-align:center;line-height:1.6}
+.jsStatus .jsDot{width:9px;height:9px;border-radius:99px;background:#fbbf24;flex-shrink:0}
+.jsStatus.ok{color:var(--accent-3)}
+.jsStatus.ok .jsDot{background:#2dd4bf}
+.jsStatus.warn{color:#fbbf24}
+.jsStatus.warn .jsDot{background:#fbbf24}
+.noJs{background:rgba(248,113,113,.13);border:1px solid rgba(248,113,113,.5);color:#fca5a5;border-radius:16px;padding:16px;font-size:14.5px;font-weight:700;line-height:1.9;text-align:center;margin-bottom:18px}
 </style>
+<script>
+/* ===== Nova boot (v10) — the very first script on the page, written in
+   plain ES5 (var/function only: no arrow functions, template literals,
+   optional chaining, nullish coalescing, classes, or async/await) so it
+   parses and runs even in very old browsers. It has four jobs:
+   1) prove JavaScript is alive (visible status line on the login card);
+   2) turn any global error into a clear Arabic message, never silence;
+   3) polyfill the modern APIs the rest of Nova uses (Promise, fetch via
+      XMLHttpRequest, URL, URLSearchParams, Object.assign, closest,
+      Array.prototype.find, NodeList.forEach, classList.toggle force...)
+      so an old browser cannot kill the buttons at runtime;
+   4) own the inline onclick fallbacks on the basic buttons, so guest
+      entry and tab switching work even if every later script fails. */
+(function(){
+function byId(id){ return document.getElementById(id); }
+function isEn(){
+  try {
+    var raw = window.localStorage.getItem('nova_settings_v1');
+    if (raw && JSON.parse(raw).lang === 'en') return true;
+  } catch(e){}
+  return false;
+}
+function txt(ar, en){ return isEn() ? en : ar; }
+function hasClass(el, name){
+  return !!el && (' ' + (el.className || '') + ' ').indexOf(' ' + name + ' ') >= 0;
+}
+function addClass(el, name){
+  if (el && !hasClass(el, name)) el.className = ((el.className || '') + ' ' + name).replace(/\s+/g, ' ');
+}
+function removeClass(el, name){
+  if (el) el.className = (' ' + (el.className || '') + ' ').replace(' ' + name + ' ', ' ').replace(/\s+/g, ' ');
+}
+function setStatus(state, ar, en){
+  try {
+    var box = byId('jsStatus'), label = byId('jsStatusText');
+    if (!box || !label) return;
+    box.className = 'jsStatus ' + state;
+    label.textContent = txt(ar, en);
+  } catch(e){}
+}
+window.__novaSetJsStatus = setStatus;
+function toastBoot(text){
+  var el = byId('toast');
+  if (!el || !text) return;
+  el.textContent = text;
+  el.className = 'show';
+  window.setTimeout(function(){ el.className = ''; }, 3400);
+}
+function authMsgBoot(text, kind){
+  var el = byId('authMsg');
+  if (!el) return;
+  el.textContent = text || '';
+  el.className = text ? ('show' + (kind ? ' ' + kind : '')) : '';
+}
+/* Any uncaught error anywhere becomes a visible Arabic explanation with
+   the guest button as the guaranteed way in — never a silent dead page. */
+window.__novaBootErrors = [];
+function reportError(detail){
+  try {
+    window.__novaBootErrors.push(String(detail || 'error'));
+    if (window.console && console.error) console.error(detail);
+    var text = txt(
+      'حصل خطأ في جزء من الصفحة، لكن الأزرار الأساسية شغالة: اضغط «الدخول كضيف» فوق وهتدخل فورًا. لو استمرت المشكلة حدّث الصفحة، وتأكد إنك فكيت ضغط ملف ZIP وفتحت index.html من المجلد المستخرج (مش من داخل ملف ZIP نفسه)، وجرّب متصفحًا حديثًا زي Chrome أو Edge.',
+      'Part of the page hit an error, but the basic buttons work: press "Continue as guest" above to enter instantly. If it persists, reload, make sure you unzipped the ZIP and opened index.html from the extracted folder (not from inside the ZIP), and try a modern browser such as Chrome or Edge.');
+    if (document.body && hasClass(document.body, 'authed')){
+      toastBoot(txt('حصل خطأ في جزء من الصفحة — حدّث الصفحة لو حاجة وقفت.',
+        'Part of the page hit an error — reload if anything stops working.'));
+    } else {
+      var el = byId('authMsg');
+      if (el && !el.textContent) authMsgBoot(text, 'info');
+      setStatus('warn',
+        'JavaScript يعمل، لكن جزءًا من الصفحة واجه خطأ — زر «الدخول كضيف» شغال',
+        'JavaScript is running, but part of the page hit an error — the guest button works');
+    }
+  } catch(e){}
+}
+window.__novaReportError = reportError;
+var previousOnError = window.onerror;
+window.onerror = function(message, source, lineno){
+  reportError(message);
+  if (previousOnError){
+    try { return previousOnError(message, source, lineno); } catch(e){}
+  }
+  return false;
+};
+if (window.addEventListener){
+  window.addEventListener('unhandledrejection', function(event){
+    reportError(event && event.reason ? event.reason : 'unhandledrejection');
+  });
+}
+/* ---------- ES5 polyfills for the APIs the rest of Nova uses ---------- */
+function define(obj, name, value){
+  try {
+    Object.defineProperty(obj, name, {value: value, writable: true, configurable: true});
+  } catch(e){
+    try { obj[name] = value; } catch(e2){}
+  }
+}
+if (typeof Object.assign !== 'function'){
+  define(Object, 'assign', function(target){
+    if (target === null || target === undefined) throw new TypeError('Object.assign target');
+    var out = Object(target);
+    for (var i = 1; i < arguments.length; i++){
+      var src = arguments[i];
+      if (src === null || src === undefined) continue;
+      for (var key in src){
+        if (Object.prototype.hasOwnProperty.call(src, key)) out[key] = src[key];
+      }
+    }
+    return out;
+  });
+}
+if (!Array.prototype.find){
+  define(Array.prototype, 'find', function(predicate){
+    for (var i = 0; i < this.length; i++){
+      if (predicate.call(arguments[1], this[i], i, this)) return this[i];
+    }
+    return undefined;
+  });
+}
+if (!Array.prototype.findIndex){
+  define(Array.prototype, 'findIndex', function(predicate){
+    for (var i = 0; i < this.length; i++){
+      if (predicate.call(arguments[1], this[i], i, this)) return i;
+    }
+    return -1;
+  });
+}
+if (!Array.prototype.includes){
+  define(Array.prototype, 'includes', function(value){
+    for (var i = 0; i < this.length; i++) if (this[i] === value) return true;
+    return false;
+  });
+}
+if (!String.prototype.startsWith){
+  define(String.prototype, 'startsWith', function(search, pos){
+    return this.slice(pos || 0, (pos || 0) + search.length) === search;
+  });
+}
+if (!String.prototype.endsWith){
+  define(String.prototype, 'endsWith', function(search){
+    var end = arguments[1] === undefined ? this.length : arguments[1];
+    return this.slice(end - search.length, end) === search;
+  });
+}
+if (!String.prototype.includes){
+  define(String.prototype, 'includes', function(search, pos){
+    return this.indexOf(search, pos || 0) >= 0;
+  });
+}
+if (!String.prototype.padStart){
+  define(String.prototype, 'padStart', function(length, pad){
+    var s = String(this);
+    pad = pad === undefined ? ' ' : String(pad);
+    while (s.length < length) s = pad + s;
+    return s.slice(0, Math.max(length, String(this).length));
+  });
+}
+if (!Array.from){
+  define(Array, 'from', function(items){
+    var out = [];
+    if (!items) return out;
+    for (var i = 0; i < items.length; i++) out.push(items[i]);
+    return out;
+  });
+}
+if (typeof Number.isNaN !== 'function'){
+  define(Number, 'isNaN', function(value){ return value !== value; });
+}
+if (typeof Number.isFinite !== 'function'){
+  define(Number, 'isFinite', function(value){
+    return typeof value === 'number' && isFinite(value);
+  });
+}
+try {
+  if (window.Element && !Element.prototype.matches){
+    Element.prototype.matches =
+      Element.prototype.msMatchesSelector ||
+      Element.prototype.webkitMatchesSelector ||
+      function(selector){
+        var list = (this.document || this.ownerDocument).querySelectorAll(selector);
+        for (var i = 0; i < list.length; i++) if (list[i] === this) return true;
+        return false;
+      };
+  }
+  if (window.Element && !Element.prototype.closest){
+    Element.prototype.closest = function(selector){
+      var el = this;
+      while (el && el.nodeType === 1){
+        if (el.matches(selector)) return el;
+        el = el.parentElement || el.parentNode;
+      }
+      return null;
+    };
+  }
+  if (window.Element && !Element.prototype.remove){
+    Element.prototype.remove = function(){
+      if (this.parentNode) this.parentNode.removeChild(this);
+    };
+  }
+  if (window.NodeList && !NodeList.prototype.forEach){
+    NodeList.prototype.forEach = function(callback, thisArg){
+      for (var i = 0; i < this.length; i++) callback.call(thisArg, this[i], i, this);
+    };
+  }
+  /* Old engines ignore the second argument of classList.toggle. */
+  if (window.DOMTokenList){
+    var probe = document.createElement('div');
+    probe.classList.toggle('nova-probe', false);
+    if (probe.classList.contains('nova-probe')){
+      var nativeToggle = DOMTokenList.prototype.toggle;
+      DOMTokenList.prototype.toggle = function(name, force){
+        if (force === true){ this.add(name); return true; }
+        if (force === false){ this.remove(name); return false; }
+        return nativeToggle.call(this, name);
+      };
+    }
+  }
+} catch(e){}
+if (typeof window.requestAnimationFrame !== 'function'){
+  window.requestAnimationFrame = function(callback){
+    return window.setTimeout(function(){ callback(Date.now()); }, 16);
+  };
+}
+/* Minimal Promise (then/catch/resolve/reject/all/race) for engines that
+   predate it; the auth and sync code is built on promises. */
+if (typeof window.Promise !== 'function'){
+  var NovaPromise = function(executor){
+    var self = this;
+    this._state = 'pending';
+    this._value = undefined;
+    this._handlers = [];
+    function settle(state, value){
+      if (self._state !== 'pending') return;
+      self._state = state;
+      self._value = value;
+      var handlers = self._handlers;
+      self._handlers = [];
+      for (var i = 0; i < handlers.length; i++) schedule(handlers[i]);
+    }
+    function resolve(value){
+      if (value && (typeof value === 'object' || typeof value === 'function') &&
+          typeof value.then === 'function'){
+        var called = false;
+        try {
+          value.then(function(v){ if (!called){ called = true; resolve(v); } },
+            function(r){ if (!called){ called = true; settle('rejected', r); } });
+        } catch(err){ if (!called) settle('rejected', err); }
+        return;
+      }
+      settle('fulfilled', value);
+    }
+    function schedule(handler){
+      window.setTimeout(function(){
+        var callback = self._state === 'fulfilled' ? handler.onFulfilled : handler.onRejected;
+        if (typeof callback !== 'function'){
+          if (self._state === 'fulfilled') handler.resolve(self._value);
+          else handler.reject(self._value);
+          return;
+        }
+        try { handler.resolve(callback(self._value)); }
+        catch(err){ handler.reject(err); }
+      }, 0);
+    }
+    this._schedule = schedule;
+    try {
+      executor(resolve, function(reason){ settle('rejected', reason); });
+    } catch(err){ settle('rejected', err); }
+  };
+  NovaPromise.prototype.then = function(onFulfilled, onRejected){
+    var self = this;
+    return new NovaPromise(function(resolve, reject){
+      var handler = {
+        onFulfilled: onFulfilled, onRejected: onRejected,
+        resolve: resolve, reject: reject
+      };
+      if (self._state === 'pending') self._handlers.push(handler);
+      else self._schedule(handler);
+    });
+  };
+  NovaPromise.prototype['catch'] = function(onRejected){
+    return this.then(null, onRejected);
+  };
+  NovaPromise.resolve = function(value){
+    if (value instanceof NovaPromise) return value;
+    return new NovaPromise(function(resolve){ resolve(value); });
+  };
+  NovaPromise.reject = function(reason){
+    return new NovaPromise(function(_resolve, reject){ reject(reason); });
+  };
+  NovaPromise.all = function(items){
+    return new NovaPromise(function(resolve, reject){
+      var results = [], remaining = items.length;
+      if (!remaining){ resolve(results); return; }
+      items.forEach(function(item, index){
+        NovaPromise.resolve(item).then(function(value){
+          results[index] = value;
+          remaining -= 1;
+          if (!remaining) resolve(results);
+        }, reject);
+      });
+    });
+  };
+  NovaPromise.race = function(items){
+    return new NovaPromise(function(resolve, reject){
+      items.forEach(function(item){
+        NovaPromise.resolve(item).then(resolve, reject);
+      });
+    });
+  };
+  window.Promise = NovaPromise;
+}
+/* fetch via XMLHttpRequest for engines without fetch. Only the surface
+   Nova uses: ok, status, json(), text(). */
+if (typeof window.fetch !== 'function' && window.XMLHttpRequest){
+  window.fetch = function(url, options){
+    var opts = options || {};
+    return new window.Promise(function(resolve, reject){
+      var xhr = new XMLHttpRequest();
+      xhr.open(opts.method || 'GET', url, true);
+      var headers = opts.headers || {};
+      for (var name in headers){
+        if (Object.prototype.hasOwnProperty.call(headers, name)){
+          try { xhr.setRequestHeader(name, headers[name]); } catch(e){}
+        }
+      }
+      xhr.onreadystatechange = function(){
+        if (xhr.readyState !== 4) return;
+        var status = xhr.status || 0;
+        var body = xhr.responseText || '';
+        resolve({
+          ok: status >= 200 && status < 300,
+          status: status,
+          statusText: xhr.statusText || '',
+          text: function(){ return window.Promise.resolve(body); },
+          json: function(){
+            return new window.Promise(function(res, rej){
+              try { res(JSON.parse(body)); } catch(err){ rej(err); }
+            });
+          }
+        });
+      };
+      xhr.onerror = function(){ reject(new Error('network')); };
+      xhr.ontimeout = function(){ reject(new Error('timeout')); };
+      try { xhr.send(opts.body === undefined ? null : opts.body); }
+      catch(err){ reject(err); }
+    });
+  };
+}
+/* URL + URLSearchParams fallbacks (anchor-element parsing). */
+var nativeUrlOk = false;
+try {
+  var probeUrl = new URL('https://example.com/path');
+  nativeUrlOk = probeUrl.hostname === 'example.com' && probeUrl.origin === 'https://example.com';
+} catch(e){ nativeUrlOk = false; }
+if (!nativeUrlOk){
+  window.URL = function(url){
+    var a = document.createElement('a');
+    a.href = String(url);
+    if (!a.protocol || !a.host) throw new Error('Invalid URL');
+    this.href = a.href;
+    this.protocol = a.protocol;
+    this.host = a.host;
+    this.hostname = a.hostname;
+    this.port = a.port || '';
+    this.pathname = a.pathname || '/';
+    this.search = a.search || '';
+    this.hash = a.hash || '';
+    this.origin = a.protocol + '//' + a.host;
+  };
+}
+if (typeof window.URLSearchParams !== 'function'){
+  window.URLSearchParams = function(init){
+    this._pairs = [];
+    var text = String(init || '').replace(/^\?/, '');
+    if (!text) return;
+    var parts = text.split('&');
+    for (var i = 0; i < parts.length; i++){
+      if (!parts[i]) continue;
+      var eq = parts[i].indexOf('=');
+      var key = eq >= 0 ? parts[i].slice(0, eq) : parts[i];
+      var value = eq >= 0 ? parts[i].slice(eq + 1) : '';
+      try { key = decodeURIComponent(key.replace(/\+/g, ' ')); } catch(e){}
+      try { value = decodeURIComponent(value.replace(/\+/g, ' ')); } catch(e2){}
+      this._pairs.push([key, value]);
+    }
+  };
+  window.URLSearchParams.prototype.get = function(name){
+    for (var i = 0; i < this._pairs.length; i++){
+      if (this._pairs[i][0] === name) return this._pairs[i][1];
+    }
+    return null;
+  };
+  window.URLSearchParams.prototype.has = function(name){
+    return this.get(name) !== null;
+  };
+  window.URLSearchParams.prototype.set = function(name, value){
+    this['delete'](name);
+    this._pairs.push([name, String(value)]);
+  };
+  window.URLSearchParams.prototype.append = function(name, value){
+    this._pairs.push([name, String(value)]);
+  };
+  window.URLSearchParams.prototype['delete'] = function(name){
+    var kept = [];
+    for (var i = 0; i < this._pairs.length; i++){
+      if (this._pairs[i][0] !== name) kept.push(this._pairs[i]);
+    }
+    this._pairs = kept;
+  };
+  window.URLSearchParams.prototype.toString = function(){
+    var parts = [];
+    for (var i = 0; i < this._pairs.length; i++){
+      parts.push(encodeURIComponent(this._pairs[i][0]) + '=' +
+        encodeURIComponent(this._pairs[i][1]));
+    }
+    return parts.join('&');
+  };
+}
+/* ---------- Inline onclick fallbacks for the basic buttons ----------
+   These run from the HTML attributes themselves. When the auth core or
+   the main script is alive it has already handled the click (capture
+   delegation / direct listeners), so the fallback stays out of the way;
+   when both are dead, the fallback still does the job. */
+function prevent(event){
+  if (event && event.preventDefault) event.preventDefault();
+  return false;
+}
+function guestEnterBoot(){
+  var now = Date.now();
+  if (window.__novaLastGuestAt && now - window.__novaLastGuestAt < 900) return;
+  window.__novaLastGuestAt = now;
+  try {
+    var user = {
+      name: txt('ضيف', 'Guest'), email: '', provider: 'guest',
+      guestId: 'g' + now.toString(36) + Math.random().toString(36).slice(2, 8),
+      loginAt: now
+    };
+    var mem = window.__novaMemStore || (window.__novaMemStore = {});
+    mem['nova_session_v1'] = JSON.stringify(user);
+    var persisted = true;
+    try { window.localStorage.setItem('nova_session_v1', mem['nova_session_v1']); }
+    catch(e){ persisted = false; }
+    window.__novaCurrentUser = user;
+    if (window.__novaEnterApp){
+      try {
+        window.__novaEnterApp(user, txt(
+          'أهلاً بيك في Nova AI — إنت دلوقتي في وضع الضيف',
+          'Welcome to Nova AI — you are now in guest mode'));
+        return;
+      } catch(e2){}
+    }
+    addClass(document.body, 'authed');
+    var row = byId('userRow');
+    if (row) row.style.display = 'flex';
+    if (byId('userName')) byId('userName').textContent = user.name;
+    if (byId('userEmail')) byId('userEmail').textContent = txt('وضع الضيف', 'Guest mode');
+    if (byId('userAvatar')) byId('userAvatar').textContent = txt('ض', 'G');
+    var accountBtn = byId('guestAccountBtn');
+    if (accountBtn) accountBtn.style.display = 'flex';
+    toastBoot(persisted
+      ? txt('أهلاً بيك في Nova AI — إنت دلوقتي في وضع الضيف',
+          'Welcome to Nova AI — you are now in guest mode')
+      : txt('دخلت كضيف، بس المتصفح بيمنع الحفظ الدائم هنا فالجلسة هتفضل لحد ما تقفل الصفحة بس',
+          'You entered as guest, but this browser blocks permanent storage here, so the session only lasts until you close the page.'));
+  } catch(err){
+    reportError(err);
+    authMsgBoot(txt(
+      'حصلت مشكلة غير متوقعة أثناء الدخول كضيف. حدّث الصفحة وجرّب تاني، ولو استمرت جرّب متصفحًا آخر زي Chrome أو Edge.',
+      'Something unexpected happened entering as guest. Reload the page and try again, or try another browser such as Chrome or Edge.'));
+  }
+}
+window.novaGuestClick = function(event){
+  prevent(event);
+  if (window.__novaGuestEnter){
+    try { window.__novaGuestEnter(); return false; } catch(e){}
+  }
+  guestEnterBoot();
+  return false;
+};
+function setTabBoot(mode){
+  window.__novaAuthMode = mode;
+  var loginTab = byId('authTabLogin'), signupTab = byId('authTabSignup');
+  if (loginTab){
+    if (mode === 'login') addClass(loginTab, 'on'); else removeClass(loginTab, 'on');
+  }
+  if (signupTab){
+    if (mode === 'signup') addClass(signupTab, 'on'); else removeClass(signupTab, 'on');
+  }
+  var nameWrap = byId('authNameWrap');
+  if (nameWrap) nameWrap.style.display = mode === 'signup' ? '' : 'none';
+  var submit = byId('authSubmit');
+  if (submit) submit.textContent = mode === 'signup'
+    ? txt('إنشاء حساب', 'Create account') : txt('تسجيل الدخول', 'Sign in');
+  authMsgBoot('');
+}
+window.novaTabClick = function(mode, event){
+  prevent(event);
+  if (window.__novaAuthCoreReady || window.__novaMainReady) return false;
+  setTabBoot(mode === 'signup' ? 'signup' : 'login');
+  return false;
+};
+window.novaSubmitClick = function(event){
+  /* When a richer script is alive it owns submission (capture delegation
+     or the form submit listener), so let the click through untouched. */
+  if (window.__novaAuthCoreReady || window.__novaMainReady) return true;
+  prevent(event);
+  var email = byId('authEmail') ? byId('authEmail').value.replace(/^\s+|\s+$/g, '') : '';
+  var password = byId('authPassword') ? byId('authPassword').value : '';
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
+    authMsgBoot(txt('أدخل بريدًا إلكترونيًا صحيحًا.', 'Enter a valid email address.'));
+    return false;
+  }
+  if (password.length < 6){
+    authMsgBoot(txt('كلمة المرور يجب أن تكون ٦ أحرف على الأقل.',
+      'Password must be at least 6 characters.'));
+    return false;
+  }
+  authMsgBoot(txt(
+    'جزء تسجيل الدخول بالحساب ما بدأش في المتصفح ده، فالحساب مش هيكمل من هنا. اضغط «الدخول كضيف» فوق وهتدخل فورًا، أو حدّث الصفحة وجرّب متصفحًا حديثًا زي Chrome أو Edge عشان تسجّل بحسابك.',
+    'The account sign-in part did not start in this browser, so account sign-in cannot finish here. Press "Continue as guest" above to enter instantly, or reload in a modern browser such as Chrome or Edge to sign in with your account.'), 'info');
+  return false;
+};
+window.novaFormSubmit = function(event){
+  if (window.__novaAuthCoreReady || window.__novaMainReady) return true;
+  return window.novaSubmitClick(event);
+};
+window.novaGoogleClick = function(event){
+  prevent(event);
+  if (window.__novaAuthCoreReady || window.__novaMainReady) return false;
+  if (window.location.protocol !== 'http:' && window.location.protocol !== 'https:'){
+    authMsgBoot(txt(
+      'تسجيل الدخول بجوجل لا يعمل عند فتح الملف من القرص (file://)، لأن جوجل يحتاج رابط موقع حقيقي. ادخل كضيف أو بالبريد هنا، أو افتح Nova من رابط الاستضافة عشان تستخدم جوجل.',
+      'Google sign-in cannot work when opening the file from disk (file://). Continue as guest or with email here, or open Nova from its hosted link to use Google.'), 'info');
+  } else {
+    authMsgBoot(txt(
+      'جزء تسجيل الدخول ما بدأش في المتصفح ده. اضغط «الدخول كضيف» فوق وهتدخل فورًا، أو حدّث الصفحة وجرّب تاني.',
+      'The sign-in part did not start in this browser. Press "Continue as guest" above to enter instantly, or reload and try again.'), 'info');
+  }
+  return false;
+};
+window.novaPassToggleClick = function(event){
+  prevent(event);
+  if (window.__novaAuthCoreReady || window.__novaMainReady) return false;
+  var pass = byId('authPassword'), btn = byId('authPassToggle');
+  if (pass){
+    pass.type = pass.type === 'password' ? 'text' : 'password';
+    if (btn) btn.textContent = pass.type === 'password'
+      ? txt('إظهار', 'Show') : txt('إخفاء', 'Hide');
+    if (pass.focus) pass.focus();
+  }
+  return false;
+};
+window.novaSupabaseToggleClick = function(event){
+  prevent(event);
+  if (window.__novaAuthCoreReady || window.__novaMainReady) return false;
+  var fields = byId('authSupabaseFields');
+  if (fields){
+    if (hasClass(fields, 'open')) removeClass(fields, 'open');
+    else addClass(fields, 'open');
+  }
+  return false;
+};
+function logoutBoot(){
+  try {
+    var mem = window.__novaMemStore || (window.__novaMemStore = {});
+    delete mem['nova_session_v1'];
+    try { window.localStorage.removeItem('nova_session_v1'); } catch(e){}
+    window.__novaCurrentUser = null;
+    window.__novaLastGuestAt = 0;
+    removeClass(document.body, 'authed');
+    var row = byId('userRow');
+    if (row) row.style.display = 'none';
+    var accountBtn = byId('guestAccountBtn');
+    if (accountBtn) accountBtn.style.display = 'none';
+    toastBoot(txt('تم تسجيل الخروج', 'Signed out'));
+  } catch(err){ reportError(err); }
+}
+window.novaLogoutClick = function(event){
+  prevent(event);
+  if (window.__novaMainReady) return false;
+  if (window.__novaAuthCoreReady) return false;
+  logoutBoot();
+  return false;
+};
+window.novaAccountClick = window.novaLogoutClick;
+/* Status proof + watchdog: as soon as the DOM exists, say JavaScript is
+   alive; if the richer scripts never came up, say that too — in Arabic,
+   on the login card, pointing at the guest button that works regardless. */
+function bootReady(){
+  setStatus('ok',
+    'JavaScript يعمل — الأزرار جاهزة',
+    'JavaScript is running — the buttons are ready');
+  window.setTimeout(function(){
+    try {
+      if (window.__novaAuthCoreReady || window.__novaMainReady) return;
+      if (document.body && hasClass(document.body, 'authed')) return;
+      setStatus('warn',
+        'JavaScript يعمل جزئيًا — زر «الدخول كضيف» شغال، وحدّث الصفحة أو المتصفح لباقي المزايا',
+        'JavaScript is partly running — the guest button works; reload or update the browser for the rest');
+      var el = byId('authMsg');
+      if (el && !el.textContent){
+        authMsgBoot(txt(
+          'المتصفح منع تشغيل جزء من الصفحة، فأزرار الحساب ممكن ما تكملش. اضغط «الدخول كضيف» فوق وهتدخل فورًا. وتأكد إنك فكيت ضغط ZIP وفتحت index.html من المجلد المستخرج، مش من داخل ملف ZIP نفسه.',
+          'The browser blocked part of the page, so account buttons may not finish. Press "Continue as guest" above to enter instantly. Make sure you unzipped the ZIP and opened index.html from the extracted folder, not from inside the ZIP.'), 'info');
+      }
+    } catch(e){}
+  }, 3000);
+}
+if (document.readyState === 'loading' && document.addEventListener){
+  document.addEventListener('DOMContentLoaded', bootReady);
+} else {
+  bootReady();
+}
+window.__novaBootReady = true;
+})();
+</script>
 </head>
 <body>
 <div id="app">
@@ -272,12 +896,12 @@ html[dir="rtl"] .userMeta .uEmail{text-align:right}
           <div class="uName" id="userName"></div>
           <div class="uEmail" id="userEmail"></div>
         </div>
-        <button id="logoutBtn" type="button" aria-label="تسجيل الخروج"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg><span data-i18n="logout">تسجيل الخروج</span></button>
+        <button id="logoutBtn" type="button" aria-label="تسجيل الخروج" onclick="return novaLogoutClick(event)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg><span data-i18n="logout">تسجيل الخروج</span></button>
       </div>
-      <button id="guestAccountBtn" type="button"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg><span data-i18n="guestAccount">تسجيل الدخول بحساب</span></button>
+      <button id="guestAccountBtn" type="button" onclick="return novaAccountClick(event)"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg><span data-i18n="guestAccount">تسجيل الدخول بحساب</span></button>
       <button class="sideBtn" id="syncBtn" type="button"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.6-6.4M21 3v6h-6"/></svg><span>مزامنة الآن</span></button>
       <button class="sideBtn" id="settingsBtn" type="button"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M4.9 4.9l2.1 2.1m10 10 2.1 2.1m0-14.2-2.1 2.1m-10 10-2.1 2.1"/></svg><span>الإعدادات</span></button>
-      <div class="sideVersion">Nova AI · 2026-12-18 · v9</div>
+      <div class="sideVersion">Nova AI · 2026-12-18 · v10</div>
     </div>
   </aside>
   <main id="main">
@@ -334,18 +958,20 @@ html[dir="rtl"] .userMeta .uEmail{text-align:right}
       <h1 id="authTitle">Nova <span class="grad-text">AI</span></h1>
       <p data-i18n="authSub">ادخل كضيف فورًا، أو سجّل دخولك بحسابك</p>
     </div>
-    <button type="button" id="guestBtn" aria-label="الدخول كضيف">
+    <div id="jsStatus" class="jsStatus wait" role="status"><span class="jsDot"></span><span id="jsStatusText">جارٍ فحص JavaScript… لو فضلت الرسالة دي، فJavaScript معطّل أو الملف مفتوح من داخل ZIP</span></div>
+    <noscript><div class="noJs">JavaScript معطّل في المتصفح ده، فأزرار Nova مش هتشتغل. فعّل JavaScript من إعدادات المتصفح، وتأكد إنك فكيت ضغط ملف ZIP وفتحت index.html من المجلد المستخرج (مش من داخل ملف ZIP نفسه)، أو افتح الملف في متصفح حديث زي Chrome أو Edge.</div></noscript>
+    <button type="button" id="guestBtn" aria-label="الدخول كضيف" onclick="return novaGuestClick(event)">
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg>
       <span data-i18n="guestBtn">الدخول كضيف</span>
     </button>
     <p class="guestNote" data-i18n="guestNote">يدخّلك فورًا من غير حساب ومن غير إنترنت — محادثاتك بتتحفظ على الجهاز ده، وتقدر تسجّل دخولك بحساب بعدين من الشريط الجانبي.</p>
     <div class="authDivider"><span data-i18n="orAccount">أو بحسابك</span></div>
     <div class="authTabs">
-      <button type="button" id="authTabLogin" class="on" data-i18n="login">تسجيل الدخول</button>
-      <button type="button" id="authTabSignup" data-i18n="signup">إنشاء حساب</button>
+      <button type="button" id="authTabLogin" class="on" data-i18n="login" onclick="return novaTabClick('login',event)">تسجيل الدخول</button>
+      <button type="button" id="authTabSignup" data-i18n="signup" onclick="return novaTabClick('signup',event)">إنشاء حساب</button>
     </div>
     <div id="authBackend" role="status"><span class="dot"></span><span id="authBackendText">الدخول الحالي: Supabase — مشروع Nova AI مربوط افتراضيًا، إنشاء الحساب والدخول بالبريد وكلمة المرور من خلاله.</span></div>
-    <form id="authForm" novalidate>
+    <form id="authForm" novalidate onsubmit="return novaFormSubmit(event)">
       <div class="field" id="authNameWrap" style="display:none">
         <label for="authName" data-i18n="nameLabel">الاسم</label>
         <input type="text" id="authName" autocomplete="name" placeholder="اسمك">
@@ -358,19 +984,19 @@ html[dir="rtl"] .userMeta .uEmail{text-align:right}
         <label for="authPassword" data-i18n="passwordLabel">كلمة المرور</label>
         <div class="passWrap">
           <input type="password" id="authPassword" autocomplete="current-password" dir="ltr" placeholder="********" required>
-          <button type="button" class="passToggle" id="authPassToggle" data-i18n="show">إظهار</button>
+          <button type="button" class="passToggle" id="authPassToggle" data-i18n="show" onclick="return novaPassToggleClick(event)">إظهار</button>
         </div>
       </div>
       <div id="authMsg" role="alert"></div>
-      <button type="submit" class="btnPrimary grad-bg" id="authSubmit">تسجيل الدخول</button>
+      <button type="submit" class="btnPrimary grad-bg" id="authSubmit" onclick="return novaSubmitClick(event)">تسجيل الدخول</button>
     </form>
     <div class="authDivider"><span data-i18n="or">أو</span></div>
-    <button type="button" id="googleBtn">
+    <button type="button" id="googleBtn" onclick="return novaGoogleClick(event)">
       <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23.5 12.27c0-.85-.08-1.66-.22-2.45H12v4.64h6.45a5.52 5.52 0 0 1-2.39 3.62v3h3.87c2.26-2.09 3.57-5.16 3.57-8.81z"/><path fill="#34A853" d="M12 24c3.24 0 5.96-1.07 7.94-2.92l-3.87-3c-1.07.72-2.45 1.15-4.07 1.15-3.13 0-5.78-2.11-6.73-4.96H1.29v3.1A11.99 11.99 0 0 0 12 24z"/><path fill="#FBBC05" d="M5.27 14.27A7.2 7.2 0 0 1 4.89 12c0-.79.14-1.56.38-2.27V6.63H1.29a12 12 0 0 0 0 10.74l3.98-3.1z"/><path fill="#EA4335" d="M12 4.77c1.76 0 3.35.61 4.6 1.8l3.42-3.42A11.98 11.98 0 0 0 12 0 11.99 11.99 0 0 0 1.29 6.63l3.98 3.1C6.22 6.88 8.87 4.77 12 4.77z"/></svg>
       <span data-i18n="googleLogin">تسجيل الدخول بجوجل</span>
     </button>
     <p class="authNote" data-i18n="googleNote">زر جوجل جاهز، لكنه لن يعمل حتى يُفعَّل Google provider في مشروع Supabase وتُستضاف Nova على http/https. الدخول بالبريد يعمل الآن.</p>
-    <button type="button" id="authSupabaseToggle" data-i18n="supabaseLink">ربط Supabase (بريد وكلمة مرور + جوجل)</button>
+    <button type="button" id="authSupabaseToggle" data-i18n="supabaseLink" onclick="return novaSupabaseToggleClick(event)">ربط Supabase (بريد وكلمة مرور + جوجل)</button>
     <div id="authSupabaseFields">
       <p class="supabaseSteps" data-i18n="supabaseSteps">Nova مربوط افتراضيًا بمشروع Supabase بتاعك (Nova AI)، فإنشاء الحساب يدخّلك التطبيق مباشرة من غير أي تأكيد على البريد، وتسجيل الدخول بالبريد وكلمة المرور يدخّلك فورًا كمان. تقدر تغيّر المشروع من الخانات تحت واضغط «حفظ واختبار الاتصال»، أو تضغط «حذف ربط Supabase» للرجوع للحساب المحلي على هذا الجهاز. الخطوات الكاملة في README.</p>
       <div class="field">
@@ -389,12 +1015,12 @@ html[dir="rtl"] .userMeta .uEmail{text-align:right}
       <div id="authSupabaseStatus" role="status"></div>
     </div>
     <p class="authNote" data-i18n="authLocalNote">عايز حسابًا محليًا على هذا الجهاز بس؟ افتح «ربط Supabase» تحت واضغط «حذف ربط Supabase» — هيرجع الدخول محليًا، يُحفظ في متصفحك فقط، وكلمة المرور مشفّرة (hash) لا نصًا صريحًا.</p>
-    <p class="versionLine" id="novaVersion">Nova AI · الإصدار <b>2026-12-18 · v9</b> — مربوط بمشروع Supabase بتاعك</p>
+    <p class="versionLine" id="novaVersion">Nova AI · الإصدار <b>2026-12-18 · v10</b> — مربوط بمشروع Supabase بتاعك</p>
   </div>
 </div>
 
 <script>
-/* ===== Nova guest micro-fallback (v9) — the smallest possible independent
+/* ===== Nova guest micro-fallback (v10) — the smallest possible independent
    script, placed before every other script. It knows exactly one job:
    the big «الدخول كضيف» button must enter Nova even if the auth core and
    the main app script both fail to parse or run, if localStorage is
@@ -450,6 +1076,9 @@ function guestEnterMini(){
   }
 }
 window.__novaGuestEnter = guestEnterMini;
+if (window.__novaSetJsStatus) window.__novaSetJsStatus('ok',
+  'JavaScript يعمل — الأزرار جاهزة',
+  'JavaScript is running — the buttons are ready');
 var guestBtn = byId('guestBtn');
 if (guestBtn) guestBtn.addEventListener('click', function(){
   /* Call through the window slot so the auth core's richer version wins
@@ -483,9 +1112,12 @@ window.setTimeout(function(){
   try {
     if (window.__novaAuthCoreReady || window.__novaMainReady) return;
     if (document.body.className.indexOf('authed') >= 0) return;
+    if (window.__novaSetJsStatus) window.__novaSetJsStatus('warn',
+      'JavaScript يعمل جزئيًا — زر «الدخول كضيف» شغال، وحدّث الصفحة أو المتصفح لباقي المزايا',
+      'JavaScript is partly running — the guest button works; reload or update the browser for the rest');
     var msgEl = byId('authMsg');
     if (msgEl && !msgEl.textContent){
-      msgEl.textContent = 'المتصفح منع تشغيل جزء من الصفحة، فأزرار الحساب ممكن ما تشتغلش. اضغط «الدخول كضيف» فوق وهتدخل فورًا، أو حدّث المتصفح وجرّب تاني.';
+      msgEl.textContent = 'المتصفح منع تشغيل جزء من الصفحة، فأزرار الحساب ممكن ما تشتغلش. اضغط «الدخول كضيف» فوق وهتدخل فورًا. وتأكد إنك فكيت ضغط ZIP وفتحت index.html من المجلد المستخرج، مش من داخل ملف ZIP نفسه.';
       msgEl.className = 'show info';
     }
   } catch(e){}
@@ -494,7 +1126,7 @@ window.setTimeout(function(){
 </script>
 
 <script>
-/* ===== Nova auth core (v9) — runs BEFORE the main app script and is fully
+/* ===== Nova auth core (v10) — runs BEFORE the main app script and is fully
    self-contained: tab switching, local sign-up/sign-in, Supabase email
    sign-in, and the Google button keep working even if every other part of
    the page fails to load or initialize. Click handling uses capture-phase
@@ -502,7 +1134,7 @@ window.setTimeout(function(){
    can never leave these buttons silently dead. ===== */
 (function(){
 'use strict';
-var VERSION = '2026-12-18 · v9';
+var VERSION = '2026-12-18 · v10';
 var LS_SETTINGS = 'nova_settings_v1';
 var LS_USERS = 'nova_users_v1';
 var LS_SESSION = 'nova_session_v1';
@@ -1333,7 +1965,9 @@ function wireFallbackChat(){
   }
   input.addEventListener('input', syncSend);
   input.addEventListener('keydown', function(e){
-    if (e.key === 'Enter' && !e.shiftKey){ e.preventDefault(); fallbackSend(); }
+    if (((e.key === 'Enter') || e.keyCode === 13 || e.which === 13) && !e.shiftKey){
+      e.preventDefault(); fallbackSend();
+    }
   });
   sendBtn.addEventListener('click', function(){ fallbackSend(); });
   Array.prototype.forEach.call(
@@ -1449,7 +2083,7 @@ window.__novaAuthCore = {
 };
 safe(function(){
   var versionEl = $('novaVersion');
-  if (versionEl && versionEl.textContent.indexOf('v9') < 0){
+  if (versionEl && versionEl.textContent.indexOf('v10') < 0){
     versionEl.textContent = 'Nova AI · ' + VERSION;
   }
 });
@@ -1458,6 +2092,9 @@ safe(backendLabel);
 safe(applyGuestLabels);
 safe(function(){ setMode('login', true); });
 window.__novaAuthCoreReady = true;
+if (window.__novaSetJsStatus) window.__novaSetJsStatus('ok',
+  'JavaScript يعمل — الأزرار جاهزة',
+  'JavaScript is running — the buttons are ready');
 /* If the main script never becomes ready (parse/runtime failure) but a
    session was restored, wire the basic-mode chat so the composer works. */
 window.setTimeout(function(){
@@ -1591,7 +2228,7 @@ var I18N = {
     settingsSub:'كل المفاتيح تُحفظ محليًا في متصفحك فقط ولا تُرسل لأي مكان إلا للخدمة نفسها.',
     geminiKey:'مفتاح Gemini API', geminiKeyNote:'احصل على مفتاح مجاني من Google AI Studio (aistudio.google.com/apikey). بدونه يعمل Nova في الوضع التجريبي المحلي.',
     geminiModel:'نموذج Gemini', supabaseUrl:'Supabase Project URL', supabaseKey:'Supabase anon key',
-    supabaseNote:'Nova مربوط افتراضيًا بمشروع Supabase بتاعك (Nova AI) لتسجيل الدخول بالبريد وكلمة المرور. للمزامنة شغّل ملف supabase/schema.sql (v9) في المشروع أولًا، وسجّل دخولك عبر Supabase وفعّل المزامنة — لا تعمل بالحساب المحلي ولا بالمفتاح وحده. تقدر تغيّر المشروع من الخانات دي أو تمسحها وترجع للحساب المحلي.',
+    supabaseNote:'Nova مربوط افتراضيًا بمشروع Supabase بتاعك (Nova AI) لتسجيل الدخول بالبريد وكلمة المرور. للمزامنة شغّل ملف supabase/schema.sql (v10) في المشروع أولًا، وسجّل دخولك عبر Supabase وفعّل المزامنة — لا تعمل بالحساب المحلي ولا بالمفتاح وحده. تقدر تغيّر المشروع من الخانات دي أو تمسحها وترجع للحساب المحلي.',
     testConn:'اختبار الاتصال', syncToggle:'مزامنة Supabase', syncToggleNote:'محادثات حساب Supabase المسجل فقط، محمية بـ RLS',
     styleLabel:'أسلوب الرد', brief:'مختصر', balanced:'متوازن', detailed:'مفصّل',
     clearAll:'حذف كل المحادثات', exportData:'تصدير المحادثات JSON', save:'حفظ الإعدادات',
@@ -1599,8 +2236,8 @@ var I18N = {
     needKey:'أدخل المفتاح أولًا', needSupabase:'أدخل رابط المشروع والمفتاح أولًا',
     syncing:'جارٍ المزامنة…', synced:'تمت المزامنة', syncFail:'فشلت المزامنة: ', syncOff:'المزامنة غير مفعّلة',
     syncNeedsLogin:'المزامنة الآمنة تحتاج تسجيل دخول عبر Supabase (بريد وكلمة مرور أو جوجل)، ولا تعمل بوضع الضيف ولا بالحساب المحلي ولا بمفتاح anon وحده. محادثات الضيف بتفضل على الجهاز ده. سجّل دخولك بحساب Supabase من الشريط الجانبي وجرّب المزامنة تاني.',
-    syncSchema:'جدول المزامنة مش جاهز أو لسه بالنسخة القديمة. افتح Supabase ثم SQL Editor وشغّل ملف supabase/schema.sql من ZIP v9، وبعدين جرّب المزامنة تاني.',
-    syncDenied:'Supabase رفض المزامنة. اتأكد إنك مسجل دخول بحساب Supabase وإنك شغّلت schema.sql (v9) بسياسات RLS، وبعدين جرّب تاني.',
+    syncSchema:'جدول المزامنة مش جاهز أو لسه بالنسخة القديمة. افتح Supabase ثم SQL Editor وشغّل ملف supabase/schema.sql من ZIP v10، وبعدين جرّب المزامنة تاني.',
+    syncDenied:'Supabase رفض المزامنة. اتأكد إنك مسجل دخول بحساب Supabase وإنك شغّلت schema.sql (v10) بسياسات RLS، وبعدين جرّب تاني.',
     syncNetwork:'مش قادر أوصل لـ Supabase للمزامنة دلوقتي. اتأكد من الإنترنت وجرّب تاني.',
     attach:'إرفاق صورة', send:'إرسال', sources:'المصادر',
     demoNote:'أنت في الوضع التجريبي المحلي. أضف مفتاح Gemini API من الإعدادات لتفعيل الذكاء الكامل.',
@@ -1697,7 +2334,7 @@ var I18N = {
     settingsSub:'All keys are stored only in your browser and sent only to the service itself.',
     geminiKey:'Gemini API key', geminiKeyNote:'Get a free key from Google AI Studio (aistudio.google.com/apikey). Without it, Nova runs in local demo mode.',
     geminiModel:'Gemini model', supabaseUrl:'Supabase Project URL', supabaseKey:'Supabase anon key',
-    supabaseNote:'Nova is connected by default to your Supabase project (Nova AI) for email/password sign-in. For sync, run supabase/schema.sql (v9) in the project first, sign in through Supabase, and enable sync — it never runs with a local account or the key alone. You can change the project here or clear it to return to a local account.',
+    supabaseNote:'Nova is connected by default to your Supabase project (Nova AI) for email/password sign-in. For sync, run supabase/schema.sql (v10) in the project first, sign in through Supabase, and enable sync — it never runs with a local account or the key alone. You can change the project here or clear it to return to a local account.',
     testConn:'Test connection', syncToggle:'Supabase sync', syncToggleNote:'Only the signed-in Supabase account, protected by RLS',
     styleLabel:'Reply style', brief:'Brief', balanced:'Balanced', detailed:'Detailed',
     clearAll:'Delete all conversations', exportData:'Export conversations JSON', save:'Save settings',
@@ -1705,8 +2342,8 @@ var I18N = {
     needKey:'Enter the key first', needSupabase:'Enter the project URL and key first',
     syncing:'Syncing…', synced:'Synced', syncFail:'Sync failed: ', syncOff:'Sync is off',
     syncNeedsLogin:'Secure sync needs a Supabase sign-in (email/password or Google). It never runs in guest mode, with a local account, or with the anon key alone. Guest chats stay on this device.',
-    syncSchema:'The sync table is missing or still on the old schema. Run supabase/schema.sql from the v9 ZIP in the Supabase SQL Editor, then sync again.',
-    syncDenied:'Supabase refused the sync. Make sure you are signed in through Supabase and ran the v9 schema.sql with RLS policies.',
+    syncSchema:'The sync table is missing or still on the old schema. Run supabase/schema.sql from the v10 ZIP in the Supabase SQL Editor, then sync again.',
+    syncDenied:'Supabase refused the sync. Make sure you are signed in through Supabase and ran the v10 schema.sql with RLS policies.',
     syncNetwork:'Could not reach Supabase for sync right now. Check your connection and try again.',
     attach:'Attach image', send:'Send', sources:'Sources',
     demoNote:'You are in local demo mode. Add a Gemini API key in Settings for full AI.',
@@ -1917,7 +2554,7 @@ function copyText(text){
     ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
     document.body.appendChild(ta); ta.select();
     try { document.execCommand('copy'); } catch(e){}
-    ta.remove();
+    if (ta.parentNode) ta.parentNode.removeChild(ta);
     toast(t().copied);
   }
   if (navigator.clipboard && navigator.clipboard.writeText){
@@ -3101,8 +3738,12 @@ function syncSupabase(showToast){
         '&owner_id=eq.' + encodeURIComponent(ownerId) +
         '&order=updated_at.desc&limit=200');
     }).then(function(remote){
-      var byId = new Map();
-      conversations.forEach(function(c){ byId.set(c.id, c); });
+      var byId = {};
+      var byIdOrder = [];
+      conversations.forEach(function(c){
+        if (!Object.prototype.hasOwnProperty.call(byId, c.id)) byIdOrder.push(c.id);
+        byId[c.id] = c;
+      });
       (Array.isArray(remote) ? remote : []).forEach(function(row){
         if (!row || row.owner_id !== ownerId || typeof row.id !== 'string') return;
         var clean = sanitizeConversation(row.data, row.id);
@@ -3111,10 +3752,15 @@ function syncSupabase(showToast){
         if (MODES.indexOf(row.mode) >= 0) clean.mode = row.mode;
         var rowTime = Date.parse(row.updated_at || '');
         if (isFinite(rowTime) && rowTime > 0) clean.updatedAt = Math.max(clean.updatedAt, rowTime);
-        var local = byId.get(clean.id);
-        if (!local || clean.updatedAt > local.updatedAt) byId.set(clean.id, clean);
+        var local = Object.prototype.hasOwnProperty.call(byId, clean.id) ? byId[clean.id] : null;
+        if (!local){
+          byId[clean.id] = clean;
+          byIdOrder.push(clean.id);
+        } else if (clean.updatedAt > local.updatedAt){
+          byId[clean.id] = clean;
+        }
       });
-      conversations = Array.from(byId.values())
+      conversations = byIdOrder.map(function(id){ return byId[id]; })
         .sort(function(a, b){ return b.updatedAt - a.updatedAt; });
       saveConvs(); renderSidebar(); renderChat(true);
       setSyncBadge(t().synced);
@@ -3457,7 +4103,7 @@ function openSettings(focusApi){
   if (section) section.classList.toggle('highlight', !!focusApi);
   if (focusApi && section){
     setTimeout(function(){
-      section.scrollIntoView({block: 'center', behavior: 'smooth'});
+      if (section.scrollIntoView) section.scrollIntoView({block: 'center', behavior: 'smooth'});
       document.getElementById('setGeminiKey').focus();
     }, 60);
   }
@@ -3691,7 +4337,9 @@ function init(){
     updateSend();
   });
   input.addEventListener('keydown', function(e){
-    if (e.key === 'Enter' && !e.shiftKey){ e.preventDefault(); submitInput(); }
+    if (((e.key === 'Enter') || e.keyCode === 13 || e.which === 13) && !e.shiftKey){
+      e.preventDefault(); submitInput();
+    }
   });
   document.getElementById('newChat').addEventListener('click', function(){
     activeId = null; renameId = null; setMode(settings.defaultMode);
@@ -3869,17 +4517,23 @@ function init(){
     });
   });
   document.getElementById('exportData').addEventListener('click', function(){
-    var blob = new Blob([JSON.stringify(conversations, null, 2)], {type: 'application/json'});
-    var a = document.createElement('a');
-    a.href = URL.createObjectURL(blob);
-    a.download = 'nova-ai-conversations.json';
-    a.click();
-    setTimeout(function(){ URL.revokeObjectURL(a.href); }, 3000);
+    try {
+      if (typeof Blob === 'undefined' || !URL.createObjectURL) throw new Error('unsupported');
+      var blob = new Blob([JSON.stringify(conversations, null, 2)], {type: 'application/json'});
+      var a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'nova-ai-conversations.json';
+      document.body.appendChild(a);
+      a.click();
+      if (a.parentNode) a.parentNode.removeChild(a);
+      setTimeout(function(){ URL.revokeObjectURL(a.href); }, 3000);
+    } catch(e){ toast(t().errGeneric); }
   });
   document.getElementById('fileInput').addEventListener('change', function(e){
     var file = e.target.files && e.target.files[0];
     e.target.value = '';
     if (!file) return;
+    if (!URL.createObjectURL){ toast(t().errGeneric); return; }
     var url = URL.createObjectURL(file);
     var img = new Image();
     img.onload = function(){
