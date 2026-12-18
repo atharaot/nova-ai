@@ -189,6 +189,10 @@ body:not(.authed) #app{visibility:hidden}
 .authCard .authBrand{text-align:center;margin-bottom:22px}
 .authCard .authBrand h1{margin:12px 0 2px;font-size:30px;font-weight:800}
 .authCard .authBrand p{margin:0;color:var(--dim);font-size:14.5px;line-height:1.7}
+#guestBtn{width:100%;display:flex;align-items:center;justify-content:center;gap:11px;padding:17px 16px;border-radius:17px;color:#fff;font-weight:800;font-size:17.5px;background:linear-gradient(120deg,#0d9488,#2563eb 60%,#7c3aed);box-shadow:0 14px 34px rgba(37,99,235,.38);transition:.2s;position:relative;z-index:3;cursor:pointer}
+#guestBtn:hover{transform:translateY(-1px);box-shadow:0 18px 40px rgba(37,99,235,.45)}
+#guestBtn:active{transform:scale(.99)}
+.guestNote{font-size:13px;color:var(--dim);line-height:1.75;text-align:center;margin:10px 2px 0}
 .authTabs{display:flex;gap:6px;background:var(--surface-2);border:1px solid var(--border);border-radius:99px;padding:5px;margin-bottom:20px;position:relative;z-index:3}
 .authTabs button{flex:1;padding:12px 10px;border-radius:99px;font-size:15px;font-weight:700;color:var(--dim);transition:.2s;cursor:pointer;position:relative;z-index:3;pointer-events:auto}
 .authTabs button.on{background:linear-gradient(120deg,#8b5cf6,#3b82f6 55%,#2dd4bf);color:#fff}
@@ -232,6 +236,8 @@ body.light #authMsg.info{color:#1d4ed8}
 html[dir="rtl"] .userMeta .uEmail{text-align:right}
 #logoutBtn{display:inline-flex;align-items:center;gap:6px;padding:8px 11px;border-radius:10px;font-size:13px;font-weight:700;color:var(--danger);background:rgba(248,113,113,.1);flex-shrink:0}
 #logoutBtn:hover{background:rgba(248,113,113,.2)}
+#guestAccountBtn{display:none;align-items:center;justify-content:center;gap:8px;width:100%;padding:12px;border-radius:13px;font-size:14.5px;font-weight:800;color:var(--accent-3);background:rgba(45,212,191,.1);border:1px solid rgba(45,212,191,.45)}
+#guestAccountBtn:hover{background:rgba(45,212,191,.2)}
 @media (max-width:820px){
   #sidebar{position:fixed;top:0;bottom:0;inset-inline-start:0;transform:translateX(105%);visibility:hidden;transition:transform .32s cubic-bezier(.22,1,.36,1),visibility 0s .32s;box-shadow:var(--shadow)}
   html[dir="ltr"] #sidebar{transform:translateX(-105%)}
@@ -268,9 +274,10 @@ html[dir="rtl"] .userMeta .uEmail{text-align:right}
         </div>
         <button id="logoutBtn" type="button" aria-label="تسجيل الخروج"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg><span data-i18n="logout">تسجيل الخروج</span></button>
       </div>
+      <button id="guestAccountBtn" type="button"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg><span data-i18n="guestAccount">تسجيل الدخول بحساب</span></button>
       <button class="sideBtn" id="syncBtn" type="button"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.6-6.4M21 3v6h-6"/></svg><span>مزامنة الآن</span></button>
       <button class="sideBtn" id="settingsBtn" type="button"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M4.9 4.9l2.1 2.1m10 10 2.1 2.1m0-14.2-2.1 2.1m-10 10-2.1 2.1"/></svg><span>الإعدادات</span></button>
-      <div class="sideVersion">Nova AI · 2026-12-18 · v8</div>
+      <div class="sideVersion">Nova AI · 2026-12-18 · v9</div>
     </div>
   </aside>
   <main id="main">
@@ -325,8 +332,14 @@ html[dir="rtl"] .userMeta .uEmail{text-align:right}
     <div class="authBrand">
       <span><svg width="52" height="52" viewBox="0 0 24 24"><defs><linearGradient id="nga" x1="0" y1="0" x2="24" y2="24"><stop offset="0%" stop-color="#a78bfa"/><stop offset="52%" stop-color="#60a5fa"/><stop offset="100%" stop-color="#2dd4bf"/></linearGradient></defs><path d="M12 1.5c.9 6.2 2.3 8.9 10.5 10.5-8.2 1.6-9.6 4.3-10.5 10.5C11.1 16.3 9.7 13.6 1.5 12 9.7 10.4 11.1 7.7 12 1.5Z" fill="url(#nga)"/></svg></span>
       <h1 id="authTitle">Nova <span class="grad-text">AI</span></h1>
-      <p data-i18n="authSub">سجّل دخولك للمتابعة إلى مساعدك الذكي</p>
+      <p data-i18n="authSub">ادخل كضيف فورًا، أو سجّل دخولك بحسابك</p>
     </div>
+    <button type="button" id="guestBtn" aria-label="الدخول كضيف">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg>
+      <span data-i18n="guestBtn">الدخول كضيف</span>
+    </button>
+    <p class="guestNote" data-i18n="guestNote">يدخّلك فورًا من غير حساب ومن غير إنترنت — محادثاتك بتتحفظ على الجهاز ده، وتقدر تسجّل دخولك بحساب بعدين من الشريط الجانبي.</p>
+    <div class="authDivider"><span data-i18n="orAccount">أو بحسابك</span></div>
     <div class="authTabs">
       <button type="button" id="authTabLogin" class="on" data-i18n="login">تسجيل الدخول</button>
       <button type="button" id="authTabSignup" data-i18n="signup">إنشاء حساب</button>
@@ -359,7 +372,7 @@ html[dir="rtl"] .userMeta .uEmail{text-align:right}
     <p class="authNote" data-i18n="googleNote">زر جوجل جاهز، لكنه لن يعمل حتى يُفعَّل Google provider في مشروع Supabase وتُستضاف Nova على http/https. الدخول بالبريد يعمل الآن.</p>
     <button type="button" id="authSupabaseToggle" data-i18n="supabaseLink">ربط Supabase (بريد وكلمة مرور + جوجل)</button>
     <div id="authSupabaseFields">
-      <p class="supabaseSteps" data-i18n="supabaseSteps">Nova مربوط افتراضيًا بمشروع Supabase بتاعك (Nova AI)، فإنشاء الحساب وتسجيل الدخول بالبريد وكلمة المرور يشتغلان فورًا — بعد إنشاء الحساب أكّد بريدك من رسالة التأكيد اللي هتوصلك، وبعدين سجّل دخولك. تقدر تغيّر المشروع من الخانات تحت واضغط «حفظ واختبار الاتصال»، أو تضغط «حذف ربط Supabase» للرجوع للحساب المحلي على هذا الجهاز. الخطوات الكاملة في README.</p>
+      <p class="supabaseSteps" data-i18n="supabaseSteps">Nova مربوط افتراضيًا بمشروع Supabase بتاعك (Nova AI)، فإنشاء الحساب يدخّلك التطبيق مباشرة من غير أي تأكيد على البريد، وتسجيل الدخول بالبريد وكلمة المرور يدخّلك فورًا كمان. تقدر تغيّر المشروع من الخانات تحت واضغط «حفظ واختبار الاتصال»، أو تضغط «حذف ربط Supabase» للرجوع للحساب المحلي على هذا الجهاز. الخطوات الكاملة في README.</p>
       <div class="field">
         <label for="authSupabaseUrl" data-i18n="supabaseUrl">Supabase Project URL</label>
         <input type="text" id="authSupabaseUrl" dir="ltr" placeholder="https://xxxx.supabase.co" autocomplete="off">
@@ -376,12 +389,112 @@ html[dir="rtl"] .userMeta .uEmail{text-align:right}
       <div id="authSupabaseStatus" role="status"></div>
     </div>
     <p class="authNote" data-i18n="authLocalNote">عايز حسابًا محليًا على هذا الجهاز بس؟ افتح «ربط Supabase» تحت واضغط «حذف ربط Supabase» — هيرجع الدخول محليًا، يُحفظ في متصفحك فقط، وكلمة المرور مشفّرة (hash) لا نصًا صريحًا.</p>
-    <p class="versionLine" id="novaVersion">Nova AI · الإصدار <b>2026-12-18 · v8</b> — مربوط بمشروع Supabase بتاعك</p>
+    <p class="versionLine" id="novaVersion">Nova AI · الإصدار <b>2026-12-18 · v9</b> — مربوط بمشروع Supabase بتاعك</p>
   </div>
 </div>
 
 <script>
-/* ===== Nova auth core (v8) — runs BEFORE the main app script and is fully
+/* ===== Nova guest micro-fallback (v9) — the smallest possible independent
+   script, placed before every other script. It knows exactly one job:
+   the big «الدخول كضيف» button must enter Nova even if the auth core and
+   the main app script both fail to parse or run, if localStorage is
+   blocked, or if old saved data is corrupt. Written in plain ES5 with no
+   dependencies. The auth core below replaces window.__novaGuestEnter with
+   its richer version when it loads; the shared timestamp guard makes
+   double delivery (micro + core delegation) harmless. ===== */
+(function(){
+function byId(id){ return document.getElementById(id); }
+function toastMini(text){
+  var el = byId('toast');
+  if (!el || !text) return;
+  el.textContent = text;
+  el.className = 'show';
+  window.setTimeout(function(){ el.className = ''; }, 3200);
+}
+function guestEnterMini(){
+  var now = Date.now();
+  if (window.__novaLastGuestAt && now - window.__novaLastGuestAt < 900) return;
+  window.__novaLastGuestAt = now;
+  try {
+    var user = {name:'ضيف', email:'', provider:'guest',
+      guestId:'g' + now.toString(36) + Math.random().toString(36).slice(2, 8),
+      loginAt: now};
+    var mem = window.__novaMemStore || (window.__novaMemStore = {});
+    mem['nova_session_v1'] = JSON.stringify(user);
+    var persisted = true;
+    try { window.localStorage.setItem('nova_session_v1', mem['nova_session_v1']); }
+    catch(e){ persisted = false; }
+    window.__novaCurrentUser = user;
+    if (window.__novaEnterApp){
+      try { window.__novaEnterApp(user, 'أهلاً بيك في Nova AI — إنت دلوقتي في وضع الضيف'); return; }
+      catch(e2){ /* fall through to the direct DOM path below */ }
+    }
+    document.body.className = (document.body.className + ' authed').replace(/\s+/g, ' ');
+    var row = byId('userRow');
+    if (row) row.style.display = 'flex';
+    if (byId('userName')) byId('userName').textContent = 'ضيف';
+    if (byId('userEmail')) byId('userEmail').textContent = 'وضع الضيف';
+    if (byId('userAvatar')) byId('userAvatar').textContent = 'ض';
+    var accountBtn = byId('guestAccountBtn');
+    if (accountBtn) accountBtn.style.display = 'flex';
+    toastMini(persisted
+      ? 'أهلاً بيك في Nova AI — إنت دلوقتي في وضع الضيف'
+      : 'دخلت كضيف، بس المتصفح بيمنع الحفظ الدائم هنا فالجلسة هتفضل لحد ما تقفل الصفحة بس');
+  } catch(err){
+    if (window.console) console.error(err);
+    var msgEl = byId('authMsg');
+    if (msgEl){
+      msgEl.textContent = 'حصلت مشكلة غير متوقعة أثناء الدخول كضيف. حدّث الصفحة وجرّب تاني، ولو استمرت جرّب متصفحًا آخر.';
+      msgEl.className = 'show';
+    }
+  }
+}
+window.__novaGuestEnter = guestEnterMini;
+var guestBtn = byId('guestBtn');
+if (guestBtn) guestBtn.addEventListener('click', function(){
+  /* Call through the window slot so the auth core's richer version wins
+     when it has loaded; the timestamp guard prevents a double entry. */
+  if (window.__novaGuestEnter) window.__novaGuestEnter();
+});
+function logoutMini(){
+  if (window.__novaAuthCoreReady || window.__novaMainReady) return;
+  try {
+    var mem = window.__novaMemStore || (window.__novaMemStore = {});
+    delete mem['nova_session_v1'];
+    try { window.localStorage.removeItem('nova_session_v1'); } catch(e){}
+    window.__novaCurrentUser = null;
+    window.__novaLastGuestAt = 0;
+    document.body.className = document.body.className.replace(/\bauthed\b/g, '').replace(/\s+/g, ' ');
+    var row = byId('userRow');
+    if (row) row.style.display = 'none';
+    var accountBtn = byId('guestAccountBtn');
+    if (accountBtn) accountBtn.style.display = 'none';
+    toastMini('تم تسجيل الخروج');
+  } catch(err){ if (window.console) console.error(err); }
+}
+var logoutBtn = byId('logoutBtn');
+if (logoutBtn) logoutBtn.addEventListener('click', logoutMini);
+var accountBtn2 = byId('guestAccountBtn');
+if (accountBtn2) accountBtn2.addEventListener('click', logoutMini);
+/* Watchdog: if neither the auth core nor the main script came up, say so
+   in Arabic on the login screen instead of leaving silent dead buttons —
+   and point at the guest button, which works from this script alone. */
+window.setTimeout(function(){
+  try {
+    if (window.__novaAuthCoreReady || window.__novaMainReady) return;
+    if (document.body.className.indexOf('authed') >= 0) return;
+    var msgEl = byId('authMsg');
+    if (msgEl && !msgEl.textContent){
+      msgEl.textContent = 'المتصفح منع تشغيل جزء من الصفحة، فأزرار الحساب ممكن ما تشتغلش. اضغط «الدخول كضيف» فوق وهتدخل فورًا، أو حدّث المتصفح وجرّب تاني.';
+      msgEl.className = 'show info';
+    }
+  } catch(e){}
+}, 3000);
+})();
+</script>
+
+<script>
+/* ===== Nova auth core (v9) — runs BEFORE the main app script and is fully
    self-contained: tab switching, local sign-up/sign-in, Supabase email
    sign-in, and the Google button keep working even if every other part of
    the page fails to load or initialize. Click handling uses capture-phase
@@ -389,7 +502,7 @@ html[dir="rtl"] .userMeta .uEmail{text-align:right}
    can never leave these buttons silently dead. ===== */
 (function(){
 'use strict';
-var VERSION = '2026-12-18 · v8';
+var VERSION = '2026-12-18 · v9';
 var LS_SETTINGS = 'nova_settings_v1';
 var LS_USERS = 'nova_users_v1';
 var LS_SESSION = 'nova_session_v1';
@@ -446,13 +559,22 @@ var MSG = {
     login:'تسجيل الدخول', signup:'إنشاء حساب', show:'إظهار', hide:'إخفاء',
     busy:'جارٍ التحقق…', accountCreated:'تم إنشاء حسابك، أهلاً بك في Nova AI',
     welcomeBack:'أهلاً بعودتك، ', loggedOut:'تم تسجيل الخروج',
+    guestBtn:'الدخول كضيف',
+    guestNote:'يدخّلك فورًا من غير حساب ومن غير إنترنت — محادثاتك بتتحفظ على الجهاز ده، وتقدر تسجّل دخولك بحساب بعدين من الشريط الجانبي.',
+    orAccount:'أو بحسابك', guestName:'ضيف', guestLine:'وضع الضيف',
+    guestWelcome:'أهلاً بيك في Nova AI — إنت دلوقتي في وضع الضيف',
+    guestAccount:'تسجيل الدخول بحساب',
+    guestStorageWarn:'دخلت كضيف، بس المتصفح بيمنع الحفظ الدائم هنا فالجلسة هتفضل لحد ما تقفل الصفحة بس.',
+    guestError:'حصلت مشكلة غير متوقعة أثناء الدخول كضيف. حدّث الصفحة وجرّب تاني، ولو استمرت جرّب متصفحًا آخر.',
+    basicMode:'جزء من الصفحة ما اشتغلش، فNova شغال دلوقتي في وضع أساسي: الشات وتسجيل الخروج شغالين، والإعدادات والمزامنة محتاجين تحديث الصفحة أو متصفحًا أحدث.',
+    basicReply:'أهلاً بيك في Nova AI ✦ وصلتني رسالتك: «',
     errEmail:'أدخل بريدًا إلكترونيًا صحيحًا.',
     errPasswordShort:'كلمة المرور يجب أن تكون ٦ أحرف على الأقل.',
     errUserExists:'يوجد حساب محلي بهذا البريد بالفعل على هذا الجهاز. سجّل دخولك بدلًا من ذلك.',
     errNoAccount:'لا يوجد حساب محلي بهذا البريد على هذا الجهاز. أنشئ حسابًا أولًا من تبويب «إنشاء حساب».',
     errWrongPassword:'كلمة المرور غير صحيحة. حاول مرة أخرى.',
     errGeneric:'حصلت مشكلة أثناء تسجيل الدخول. جرّب مرة تانية، ولو استمرت حدّث الصفحة.',
-    pageError:'حصل خطأ في جزء آخر من الصفحة، لكن تسجيل الدخول وإنشاء الحساب شغالين من هنا — جرّب دلوقتي.',
+    pageError:'حصل خطأ في جزء آخر من الصفحة، لكن الدخول كضيف وتسجيل الدخول وإنشاء الحساب شغالين من هنا — جرّب «الدخول كضيف» فوق وهتدخل فورًا.',
     backendLocal:'الدخول الحالي: حساب محلي على هذا الجهاز (يعمل فورًا من غير أي إعداد).',
     backendSupabase:'الدخول الحالي: Supabase — مشروع Nova AI مربوط افتراضيًا، إنشاء الحساب والدخول بالبريد وكلمة المرور من خلاله.',
     googleFile:'تسجيل الدخول بجوجل لا يعمل عند فتح الملف من القرص (file://)، لأن جوجل وSupabase يحتاجان رابط موقع حقيقي. انشر مجلد Nova على استضافة http/https، واربط Supabase وفعّل Google provider كما في README، ثم جرّب من رابط الموقع. الدخول بالبريد وكلمة المرور يعمل هنا الآن بدون أي إعداد.',
@@ -461,7 +583,7 @@ var MSG = {
     googleError:'تعذّر إكمال تسجيل الدخول بجوجل: ',
     errSbUrl:'رابط Supabase مش صحيح. الصق Project URL كامل بالشكل https://xxxx.supabase.co من Project Settings ثم API.',
     errSbKey:'مفتاح Supabase مش صحيح أو ملوش صلاحية. الصق anon key (أو publishable key) من Project Settings ثم API، وما تستخدمش service_role key أبدًا.',
-    errSbNetwork:'مش قادر أوصل لـ Supabase دلوقتي. اتأكد من الإنترنت ومن Project URL وجرّب تاني. ولو عايز تدخل فورًا، احذف ربط Supabase من قسم الربط تحت وهيشتغل الحساب المحلي.',
+    errSbNetwork:'مش قادر أوصل لـ Supabase دلوقتي (الطلب وقف بعد مهلة عشان ما يعلّقش). اتأكد من الإنترنت وجرّب تاني — أو اضغط «الدخول كضيف» فوق وهتدخل فورًا من غير حساب ومن غير إنترنت.',
     errSbGeneric:'Supabase رد بخطأ أثناء الطلب. جرّب تاني بعد شوية، واتأكد إن Email مفعّل في Authentication ثم Providers.',
     errInvalidCreds:'البريد أو كلمة المرور غير صحيحة في Supabase، أو الحساب لسه ما اتأكدش من البريد. اتأكد من البيانات وجرّب تاني، أو أنشئ حسابًا من تبويب «إنشاء حساب».',
     errNotConfirmed:'حسابك في Supabase لسه محتاج تأكيد البريد. افتح بريدك واضغط رابط التأكيد، وبعدين سجّل دخولك.',
@@ -479,13 +601,22 @@ var MSG = {
     login:'Sign in', signup:'Create account', show:'Show', hide:'Hide',
     busy:'Checking…', accountCreated:'Your account was created — welcome to Nova AI',
     welcomeBack:'Welcome back, ', loggedOut:'Signed out',
+    guestBtn:'Continue as guest',
+    guestNote:'Enters instantly with no account and no internet — your chats are saved on this device, and you can sign in with an account later from the sidebar.',
+    orAccount:'or with your account', guestName:'Guest', guestLine:'Guest mode',
+    guestWelcome:'Welcome to Nova AI — you are now in guest mode',
+    guestAccount:'Sign in with an account',
+    guestStorageWarn:'You entered as guest, but this browser blocks permanent storage here, so the session only lasts until you close the page.',
+    guestError:'Something unexpected happened entering as guest. Reload the page and try again, or try another browser.',
+    basicMode:'Part of the page did not start, so Nova is in basic mode: chat and sign-out work; settings and sync need a reload or a newer browser.',
+    basicReply:'Welcome to Nova AI ✦ I got your message: "',
     errEmail:'Enter a valid email address.',
     errPasswordShort:'Password must be at least 6 characters.',
     errUserExists:'A local account with this email already exists on this device. Sign in instead.',
     errNoAccount:'No local account with this email on this device. Create one first from the Create account tab.',
     errWrongPassword:'Incorrect password. Please try again.',
     errGeneric:'Something went wrong while signing in. Try again, and reload the page if it persists.',
-    pageError:'Another part of the page hit an error, but sign-in and account creation work from here — try now.',
+    pageError:'Another part of the page hit an error, but guest entry, sign-in, and account creation work from here — try “Continue as guest” above.',
     backendLocal:'Current sign-in: local account on this device (works instantly, no setup).',
     backendSupabase:'Current sign-in: Supabase — the Nova AI project is connected by default; account creation and email/password sign-in run through it.',
     googleFile:'Google sign-in cannot work when opening the file from disk (file://). Deploy Nova to http/https hosting, connect Supabase, and enable the Google provider as in the README. Email/password sign-in works here right now.',
@@ -494,7 +625,7 @@ var MSG = {
     googleError:'Could not complete Google sign-in: ',
     errSbUrl:'The Supabase URL is not valid. Paste the full Project URL like https://xxxx.supabase.co.',
     errSbKey:'The Supabase key is invalid. Paste the anon key (or publishable key) — never the service_role key.',
-    errSbNetwork:'Could not reach Supabase right now. Check your internet and the Project URL, or remove the Supabase connection below to use the local account.',
+    errSbNetwork:'Could not reach Supabase right now (the request timed out instead of hanging). Check your internet and try again — or press “Continue as guest” above to enter instantly with no account.',
     errSbGeneric:'Supabase returned an error. Try again shortly, and make sure Email is enabled under Authentication > Providers.',
     errInvalidCreds:'Email or password is incorrect in Supabase, or the account is not confirmed yet.',
     errNotConfirmed:'Your Supabase account still needs email confirmation. Open your email, press the confirmation link, then sign in.',
@@ -645,6 +776,13 @@ function loadUsers(){
 function loadSession(){
   var s = loadJSON(LS_SESSION, null);
   if (!s || typeof s !== 'object' || Array.isArray(s)) return null;
+  if (s.provider === 'guest'){
+    /* Guest sessions have no email by design and persist like any other
+       session, so reopening Nova returns straight to guest mode. */
+    if (typeof s.name !== 'string' || !s.name) s.name = m('guestName');
+    if (typeof s.email !== 'string') s.email = '';
+    return s;
+  }
   if (typeof s.email !== 'string' || !s.email) return null;
   if (typeof s.name !== 'string' || !s.name) s.name = s.email.split('@')[0];
   if (['local', 'google', 'supabase'].indexOf(s.provider) < 0) s.provider = 'local';
@@ -653,9 +791,13 @@ function loadSession(){
 function fillUserRow(user){
   var row = $('userRow');
   if (row) row.style.display = user ? 'flex' : 'none';
+  var accountBtn = $('guestAccountBtn');
+  if (accountBtn) accountBtn.style.display =
+    user && user.provider === 'guest' ? 'flex' : 'none';
   if (!user) return;
   if ($('userName')) $('userName').textContent = user.name;
-  if ($('userEmail')) $('userEmail').textContent = user.email;
+  if ($('userEmail')) $('userEmail').textContent =
+    user.provider === 'guest' ? m('guestLine') : user.email;
   if ($('userAvatar')) $('userAvatar').textContent =
     (user.name || user.email || 'N').trim().charAt(0).toUpperCase();
 }
@@ -670,6 +812,61 @@ function enterApp(user, toastText){
   document.body.classList.add('authed');
   fillUserRow(user);
   toastCore(toastText);
+}
+/* Guest mode: instant entry with no account, no network, and no dependency
+   on the main script. The session persists across reopening (localStorage,
+   with the shared in-memory fallback when storage is blocked), and the
+   sidebar offers sign-out plus «تسجيل الدخول بحساب» to switch later. */
+function enterGuest(){
+  var now = Date.now();
+  if (window.__novaLastGuestAt && now - window.__novaLastGuestAt < 900) return;
+  window.__novaLastGuestAt = now;
+  try {
+    var existing = loadSession();
+    var user = existing && existing.provider === 'guest' ? existing : {
+      name: m('guestName'), email: '', provider: 'guest',
+      guestId: 'g' + now.toString(36) + Math.random().toString(36).slice(2, 8),
+      loginAt: now
+    };
+    if (typeof user.name !== 'string' || !user.name) user.name = m('guestName');
+    var persisted = storeSet(LS_SESSION, JSON.stringify(user));
+    enterApp(user, persisted ? m('guestWelcome') : m('guestStorageWarn'));
+    /* If the main script is alive it renders everything; if not, make sure
+       the app shell is visible and the composer is usable right away. */
+    if (!window.__novaMainReady){
+      document.body.classList.add('authed');
+      fillUserRow(user);
+      safe(wireFallbackChat);
+    }
+  } catch(err){
+    if (window.console) console.error(err);
+    try {
+      document.body.classList.add('authed');
+      fillUserRow({name: m('guestName'), email: '', provider: 'guest'});
+      toastCore(m('guestWelcome'));
+    } catch(e2){
+      msg(m('guestError'));
+    }
+  }
+}
+function applyGuestLabels(){
+  safe(function(){
+    var btn = $('guestBtn');
+    if (btn){
+      var label = btn.querySelector('[data-i18n="guestBtn"]');
+      if (label) label.textContent = m('guestBtn');
+      btn.setAttribute('aria-label', m('guestBtn'));
+    }
+    var note = document.querySelector('[data-i18n="guestNote"]');
+    if (note) note.textContent = m('guestNote');
+    var divider = document.querySelector('[data-i18n="orAccount"]');
+    if (divider) divider.textContent = m('orAccount');
+    var accountBtn = $('guestAccountBtn');
+    if (accountBtn){
+      var aLabel = accountBtn.querySelector('[data-i18n="guestAccount"]');
+      if (aLabel) aLabel.textContent = m('guestAccount');
+    }
+  });
 }
 function supabaseConfig(){
   var s = settingsNow();
@@ -735,12 +932,45 @@ function sbErrorText(err){
   if (code === 'invalid_credentials' || apiMsg.indexOf('invalid login credentials') >= 0) return m('errInvalidCreds');
   return m('errSbGeneric') + (err.apiMsg ? ' (' + err.apiMsg + ')' : '');
 }
+/* Every auth request gets a hard timeout. Without one, a blackholed
+   network (firewall/antivirus/ISP silently dropping the connection)
+   leaves the submit button disabled on «جارٍ التحقق…» forever and the
+   busy guard blocks every retry — the user sees dead buttons and no
+   message. With the timeout the failure surfaces in Arabic within
+   seconds and points at guest mode as the instant alternative. */
+function fetchWithTimeout(url, options, ms){
+  var opts = options || {};
+  var controller = null;
+  try {
+    if (typeof AbortController !== 'undefined'){
+      controller = new AbortController();
+      opts.signal = controller.signal;
+    }
+  } catch(e){ controller = null; }
+  var timer = null;
+  var timeout = new Promise(function(_resolve, reject){
+    timer = window.setTimeout(function(){
+      if (controller){ try { controller.abort(); } catch(e){} }
+      var err = new Error('timeout');
+      err.status = 0;
+      err.code = 'timeout';
+      reject(err);
+    }, ms || 12000);
+  });
+  return Promise.race([fetch(url, opts), timeout]).then(function(res){
+    if (timer) window.clearTimeout(timer);
+    return res;
+  }, function(err){
+    if (timer) window.clearTimeout(timer);
+    throw err;
+  });
+}
 function sbRequest(cfg, path, body){
-  return fetch(cfg.url + path, {
+  return fetchWithTimeout(cfg.url + path, {
     method: 'POST',
     headers: {'apikey': cfg.key, 'Content-Type': 'application/json'},
     body: JSON.stringify(body)
-  }).then(function(res){
+  }, 12000).then(function(res){
     return res.json().catch(function(){ return {}; }).then(function(data){
       if (!res.ok){
         var err = new Error('HTTP ' + res.status);
@@ -814,6 +1044,10 @@ function supabaseAuth(cfg, email, password, name, done){
       data: {name: name || email.split('@')[0], full_name: name || email.split('@')[0]}
     }).then(function(data){
       done();
+      /* Confirm email is off in the project, so signup returns a session
+         immediately: enter the app directly, no confirmation message.
+         The confirm-email branch below only runs if a project still
+         requires confirmation and returns no session. */
       if (data && data.access_token){
         if ($('authPassword')) $('authPassword').value = '';
         enterApp(sessionFromSb(data, name, email), m('accountCreated'));
@@ -860,7 +1094,17 @@ function submitAuth(){
     busy = true;
     if (submitBtn) submitBtn.disabled = true;
     msg(m('busy'), 'info');
+    var startedAt = now;
     var done = function(){ busy = false; if (submitBtn) submitBtn.disabled = false; };
+    /* Watchdog: whatever happens downstream, the submit button can never
+       stay disabled and silent — after 20s it frees itself with a clear
+       Arabic message that points at guest mode. */
+    window.setTimeout(function(){
+      if (busy && lastStart === startedAt){
+        done();
+        msg(m('errSbNetwork'));
+      }
+    }, 20000);
     try {
       var cfg = supabaseConfig();
       if (cfg){
@@ -913,6 +1157,7 @@ function googleLogin(){
 function logoutFallback(){
   safe(function(){
     window.__novaCurrentUser = null;
+    window.__novaLastGuestAt = 0;
     storeRemove(LS_SESSION);
     document.body.classList.remove('authed');
     fillUserRow(null);
@@ -924,6 +1169,7 @@ function logoutFallback(){
     setMode('login');
     msg('');
     backendLabel();
+    applyGuestLabels();
     toastCore(m('loggedOut'));
     if ($('authEmail')) $('authEmail').focus();
   });
@@ -943,9 +1189,9 @@ function supabaseSaveFallback(btn){
     }
     if (btn) btn.disabled = true;
     if (status){ status.textContent = m('testing'); status.className = ''; }
-    fetch(cfg.url + '/auth/v1/settings', {
+    fetchWithTimeout(cfg.url + '/auth/v1/settings', {
       headers: {'apikey': cfg.key, 'Authorization': 'Bearer ' + cfg.key}
-    }).then(function(res){
+    }, 12000).then(function(res){
       if (btn) btn.disabled = false;
       if (!res.ok){
         var err = new Error('HTTP ' + res.status);
@@ -1008,6 +1254,139 @@ function oauthReturn(){
   fillUserRow(user);
   return true;
 }
+/* ---------- Basic-mode chat fallback ----------
+   If the main app script fails entirely, entering (as guest or with an
+   account) must not land the user in an app whose composer and buttons
+   are dead. This minimal wiring keeps sending messages, mode chips,
+   suggestion cards, new chat, the mobile sidebar, and sign-out working,
+   saves the conversation in the same local shape the main script reads,
+   and says in Arabic that settings/sync need a reload. It only wires
+   when the main script never became ready, and every handler re-checks
+   that, so it can never double-send alongside the real app. */
+var fallbackWired = false;
+var fallbackConvId = null;
+var fallbackHero = '';
+function escCore(s){
+  return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+function wireFallbackChat(){
+  if (fallbackWired || window.__novaMainReady) return;
+  var input = $('input'), sendBtn = $('sendBtn'), inner = $('chatInner');
+  if (!input || !sendBtn || !inner) return;
+  fallbackWired = true;
+  fallbackHero = inner.innerHTML;
+  function syncSend(){ sendBtn.disabled = !input.value.trim(); }
+  function saveFallbackConv(userText, replyText){
+    try {
+      var convs = loadJSON('nova_conversations_v1', []);
+      if (!Array.isArray(convs)) convs = [];
+      convs = convs.filter(function(c){
+        return c && typeof c.id === 'string' && Array.isArray(c.messages);
+      });
+      var conv = null;
+      for (var i = 0; i < convs.length; i++){
+        if (convs[i].id === fallbackConvId) conv = convs[i];
+      }
+      if (!conv){
+        conv = {
+          id: 'c' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8),
+          title: userText.slice(0, 42) || 'Nova AI', mode: 'general', pinned: false,
+          createdAt: Date.now(), updatedAt: Date.now(), messages: []
+        };
+        fallbackConvId = conv.id;
+        convs.unshift(conv);
+      }
+      conv.messages.push({role: 'user', content: userText, feedback: 0, ts: Date.now()});
+      conv.messages.push({role: 'assistant', content: replyText, feedback: 0, ts: Date.now()});
+      conv.updatedAt = Date.now();
+      storeSet('nova_conversations_v1', JSON.stringify(convs.slice(0, 200)));
+      var list = $('convList');
+      if (list){
+        list.innerHTML = convs.slice(0, 30).map(function(c){
+          return '<div class="conv' + (c.id === fallbackConvId ? ' active' : '') +
+            '"><span class="t">' + escCore(c.title || 'Nova AI') + '</span></div>';
+        }).join('');
+      }
+      var title = $('chatTitle');
+      if (title) title.textContent = conv.title;
+    } catch(e){ if (window.console) console.error(e); }
+  }
+  function fallbackSend(textOverride){
+    if (window.__novaMainReady) return;
+    var text = (typeof textOverride === 'string' ? textOverride : input.value).trim();
+    if (!text) return;
+    input.value = '';
+    syncSend();
+    if (inner.querySelector('#hero')) inner.innerHTML = '';
+    var reply = m('basicReply') + text + (langNow() === 'ar' ? '»' : '"') + '\n\n' +
+      (langNow() === 'ar'
+        ? 'أنا شغال دلوقتي في الوضع الأساسي المحلي لأن جزءًا من الصفحة ما بدأش. رسالتك اتحفظت على الجهاز، وحدّث الصفحة أو جرّب متصفحًا أحدث عشان ترجع كل المزايا (الإعدادات والمزامنة والذكاء الكامل).'
+        : 'I am running in local basic mode because part of the page did not start. Your message was saved on this device; reload or try a newer browser to get every feature back.');
+    inner.innerHTML +=
+      '<div class="msg user"><div class="bubble">' + escCore(text) + '</div></div>' +
+      '<div class="msg assistant"><div class="head"><span>Nova</span></div>' +
+      '<div class="body" style="white-space:pre-wrap">' + escCore(reply) + '</div></div>';
+    saveFallbackConv(text, reply);
+    var sc = $('chatScroll');
+    if (sc) sc.scrollTop = sc.scrollHeight;
+  }
+  input.addEventListener('input', syncSend);
+  input.addEventListener('keydown', function(e){
+    if (e.key === 'Enter' && !e.shiftKey){ e.preventDefault(); fallbackSend(); }
+  });
+  sendBtn.addEventListener('click', function(){ fallbackSend(); });
+  Array.prototype.forEach.call(
+    document.querySelectorAll('#modeRow [data-mode]'), function(el){
+      el.addEventListener('click', function(){
+        Array.prototype.forEach.call(
+          document.querySelectorAll('#modeRow [data-mode]'), function(other){
+            other.classList.toggle('on', other === el);
+          });
+      });
+    });
+  Array.prototype.forEach.call(inner.querySelectorAll('[data-card]'), function(el){
+    el.addEventListener('click', function(){
+      var desc = el.querySelector('span:last-child');
+      fallbackSend(desc ? desc.textContent : el.textContent);
+    });
+  });
+  var newChat = $('newChat');
+  if (newChat) newChat.addEventListener('click', function(){
+    if (window.__novaMainReady) return;
+    fallbackConvId = null;
+    inner.innerHTML = fallbackHero;
+    var title = $('chatTitle');
+    if (title) title.textContent = 'Nova AI';
+    var sidebar = $('sidebar'), scrim = $('scrim');
+    if (sidebar) sidebar.classList.remove('open');
+    if (scrim) scrim.classList.remove('open');
+    input.focus();
+  });
+  var menuBtn = $('menuBtn');
+  if (menuBtn) menuBtn.addEventListener('click', function(){
+    var sidebar = $('sidebar'), scrim = $('scrim');
+    if (sidebar) sidebar.classList.add('open');
+    if (scrim) scrim.classList.add('open');
+  });
+  ['sidebarClose', 'scrim'].forEach(function(id){
+    var el = $(id);
+    if (el) el.addEventListener('click', function(){
+      var sidebar = $('sidebar'), scrim = $('scrim');
+      if (sidebar) sidebar.classList.remove('open');
+      if (scrim) scrim.classList.remove('open');
+    });
+  });
+  ['settingsBtn', 'settingsTopBtn', 'syncBtn', 'themeBtn', 'langBtn', 'attachBtn', 'webBtn']
+    .forEach(function(id){
+      var el = $(id);
+      if (el) el.addEventListener('click', function(){
+        if (!window.__novaMainReady) toastCore(m('basicMode'));
+      });
+    });
+  syncSend();
+  if (document.body.classList.contains('authed')) toastCore(m('basicMode'));
+}
 /* Capture-phase delegation FIRST: registered before the main script even
    loads, so nothing downstream can swallow these clicks. */
 document.addEventListener('click', function(e){
@@ -1017,6 +1396,7 @@ document.addEventListener('click', function(e){
   if (el.id === 'authTabLogin'){ setMode('login'); msg(''); }
   else if (el.id === 'authTabSignup'){ setMode('signup'); msg(''); }
   else if (el.id === 'authSubmit'){ e.preventDefault(); submitAuth(); }
+  else if (el.id === 'guestBtn'){ e.preventDefault(); enterGuest(); }
   else if (el.id === 'googleBtn'){ googleLogin(); }
   else if (el.id === 'authPassToggle'){
     var pass = $('authPassword');
@@ -1031,6 +1411,7 @@ document.addEventListener('click', function(e){
     if (fields) fields.classList.toggle('open');
   }
   else if (el.id === 'logoutBtn' && !window.__novaMainReady){ logoutFallback(); }
+  else if (el.id === 'guestAccountBtn' && !window.__novaMainReady){ logoutFallback(); }
   else if (el.id === 'authSupabaseSave' && !window.__novaMainReady){ supabaseSaveFallback(el); }
   else if (el.id === 'authSupabaseClear' && !window.__novaMainReady){ supabaseClearFallback(); }
 }, true);
@@ -1041,6 +1422,11 @@ safe(function(){
   if (loginTab) loginTab.addEventListener('click', function(){ setMode('login'); msg(''); });
   if (signupTab) signupTab.addEventListener('click', function(){ setMode('signup'); msg(''); });
   if (form) form.addEventListener('submit', function(e){ e.preventDefault(); submitAuth(); });
+  var guestBtn = $('guestBtn');
+  if (guestBtn) guestBtn.addEventListener('click', function(e){
+    e.preventDefault();
+    enterGuest();
+  });
 });
 /* If anything else on the page breaks, say so in Arabic — and reassure
    that sign-in itself still works from this screen. */
@@ -1052,23 +1438,35 @@ window.addEventListener('error', function(){
   });
 });
 window.__novaSetAuthMode = setMode;
+window.__novaGuestEnter = enterGuest;
 window.__novaAuthCore = {
   version: VERSION,
   setMode: setMode,
   getMode: function(){ return mode; },
   submit: submitAuth,
+  enterGuest: enterGuest,
   backendLabel: backendLabel
 };
 safe(function(){
   var versionEl = $('novaVersion');
-  if (versionEl && versionEl.textContent.indexOf('v8') < 0){
+  if (versionEl && versionEl.textContent.indexOf('v9') < 0){
     versionEl.textContent = 'Nova AI · ' + VERSION;
   }
 });
 safe(function(){ if (!oauthReturn()){ var s = loadSession(); if (s){ window.__novaCurrentUser = s; document.body.classList.add('authed'); fillUserRow(s); } } });
 safe(backendLabel);
+safe(applyGuestLabels);
 safe(function(){ setMode('login', true); });
 window.__novaAuthCoreReady = true;
+/* If the main script never becomes ready (parse/runtime failure) but a
+   session was restored, wire the basic-mode chat so the composer works. */
+window.setTimeout(function(){
+  safe(function(){
+    if (!window.__novaMainReady && document.body.classList.contains('authed')){
+      wireFallbackChat();
+    }
+  });
+}, 1600);
 })();
 </script>
 
@@ -1193,16 +1591,16 @@ var I18N = {
     settingsSub:'كل المفاتيح تُحفظ محليًا في متصفحك فقط ولا تُرسل لأي مكان إلا للخدمة نفسها.',
     geminiKey:'مفتاح Gemini API', geminiKeyNote:'احصل على مفتاح مجاني من Google AI Studio (aistudio.google.com/apikey). بدونه يعمل Nova في الوضع التجريبي المحلي.',
     geminiModel:'نموذج Gemini', supabaseUrl:'Supabase Project URL', supabaseKey:'Supabase anon key',
-    supabaseNote:'Nova مربوط افتراضيًا بمشروع Supabase بتاعك (Nova AI) لتسجيل الدخول بالبريد وكلمة المرور. للمزامنة شغّل ملف supabase/schema.sql (v8) في المشروع أولًا، وسجّل دخولك عبر Supabase وفعّل المزامنة — لا تعمل بالحساب المحلي ولا بالمفتاح وحده. تقدر تغيّر المشروع من الخانات دي أو تمسحها وترجع للحساب المحلي.',
+    supabaseNote:'Nova مربوط افتراضيًا بمشروع Supabase بتاعك (Nova AI) لتسجيل الدخول بالبريد وكلمة المرور. للمزامنة شغّل ملف supabase/schema.sql (v9) في المشروع أولًا، وسجّل دخولك عبر Supabase وفعّل المزامنة — لا تعمل بالحساب المحلي ولا بالمفتاح وحده. تقدر تغيّر المشروع من الخانات دي أو تمسحها وترجع للحساب المحلي.',
     testConn:'اختبار الاتصال', syncToggle:'مزامنة Supabase', syncToggleNote:'محادثات حساب Supabase المسجل فقط، محمية بـ RLS',
     styleLabel:'أسلوب الرد', brief:'مختصر', balanced:'متوازن', detailed:'مفصّل',
     clearAll:'حذف كل المحادثات', exportData:'تصدير المحادثات JSON', save:'حفظ الإعدادات',
     saved:'تم حفظ الإعدادات', testing:'جارٍ الاختبار…', connOk:'الاتصال يعمل', connFail:'فشل الاتصال: ',
     needKey:'أدخل المفتاح أولًا', needSupabase:'أدخل رابط المشروع والمفتاح أولًا',
     syncing:'جارٍ المزامنة…', synced:'تمت المزامنة', syncFail:'فشلت المزامنة: ', syncOff:'المزامنة غير مفعّلة',
-    syncNeedsLogin:'المزامنة الآمنة تحتاج تسجيل دخول عبر Supabase (بريد وكلمة مرور أو جوجل)، ولا تعمل بالحساب المحلي ولا بمفتاح anon وحده. سجّل خروجك ثم ادخل بحساب Supabase، وجرّب المزامنة تاني.',
-    syncSchema:'جدول المزامنة مش جاهز أو لسه بالنسخة القديمة. افتح Supabase ثم SQL Editor وشغّل ملف supabase/schema.sql من ZIP v8، وبعدين جرّب المزامنة تاني.',
-    syncDenied:'Supabase رفض المزامنة. اتأكد إنك مسجل دخول بحساب Supabase وإنك شغّلت schema.sql (v8) بسياسات RLS، وبعدين جرّب تاني.',
+    syncNeedsLogin:'المزامنة الآمنة تحتاج تسجيل دخول عبر Supabase (بريد وكلمة مرور أو جوجل)، ولا تعمل بوضع الضيف ولا بالحساب المحلي ولا بمفتاح anon وحده. محادثات الضيف بتفضل على الجهاز ده. سجّل دخولك بحساب Supabase من الشريط الجانبي وجرّب المزامنة تاني.',
+    syncSchema:'جدول المزامنة مش جاهز أو لسه بالنسخة القديمة. افتح Supabase ثم SQL Editor وشغّل ملف supabase/schema.sql من ZIP v9، وبعدين جرّب المزامنة تاني.',
+    syncDenied:'Supabase رفض المزامنة. اتأكد إنك مسجل دخول بحساب Supabase وإنك شغّلت schema.sql (v9) بسياسات RLS، وبعدين جرّب تاني.',
     syncNetwork:'مش قادر أوصل لـ Supabase للمزامنة دلوقتي. اتأكد من الإنترنت وجرّب تاني.',
     attach:'إرفاق صورة', send:'إرسال', sources:'المصادر',
     demoNote:'أنت في الوضع التجريبي المحلي. أضف مفتاح Gemini API من الإعدادات لتفعيل الذكاء الكامل.',
@@ -1224,14 +1622,19 @@ var I18N = {
     errNetwork:'مش قادر أوصل لـ Google دلوقتي. اتأكد من اتصال الإنترنت وجرّب تاني.',
     errGemini:'Google ردت بخطأ أثناء الطلب. جرّب تاني بعد شوية.',
     errGeneric:'حدث خطأ أثناء توليد الرد. حاول مرة أخرى.',
-    authSub:'سجّل دخولك للمتابعة إلى مساعدك الذكي', login:'تسجيل الدخول', signup:'إنشاء حساب',
+    authSub:'ادخل كضيف فورًا، أو سجّل دخولك بحسابك', login:'تسجيل الدخول', signup:'إنشاء حساب',
+    guestBtn:'الدخول كضيف',
+    guestNote:'يدخّلك فورًا من غير حساب ومن غير إنترنت — محادثاتك بتتحفظ على الجهاز ده، وتقدر تسجّل دخولك بحساب بعدين من الشريط الجانبي.',
+    orAccount:'أو بحسابك', guestName:'ضيف', guestLine:'وضع الضيف',
+    guestWelcome:'أهلاً بيك في Nova AI — إنت دلوقتي في وضع الضيف',
+    guestAccount:'تسجيل الدخول بحساب',
     nameLabel:'الاسم', namePh:'اسمك', emailLabel:'البريد الإلكتروني', passwordLabel:'كلمة المرور',
     show:'إظهار', hide:'إخفاء', or:'أو', googleLogin:'تسجيل الدخول بجوجل',
     googleNote:'زر جوجل جاهز، لكنه لن يعمل حتى يُفعَّل Google provider في مشروع Supabase وتُستضاف Nova على http/https. الدخول بالبريد يعمل الآن.',
     authLocalNote:'عايز حسابًا محليًا على هذا الجهاز بس؟ افتح «ربط Supabase» تحت واضغط «حذف ربط Supabase» — هيرجع الدخول محليًا، يُحفظ في متصفحك فقط، وكلمة المرور مشفّرة (hash) لا نصًا صريحًا.',
     supabaseLink:'ربط Supabase (بريد وكلمة مرور + جوجل)', supabaseSave:'حفظ واختبار الاتصال',
     supabaseClear:'حذف ربط Supabase',
-    supabaseSteps:'Nova مربوط افتراضيًا بمشروع Supabase بتاعك (Nova AI)، فإنشاء الحساب وتسجيل الدخول بالبريد وكلمة المرور يشتغلان فورًا — بعد إنشاء الحساب أكّد بريدك من رسالة التأكيد اللي هتوصلك، وبعدين سجّل دخولك. تقدر تغيّر المشروع من الخانات تحت واضغط «حفظ واختبار الاتصال»، أو تضغط «حذف ربط Supabase» للرجوع للحساب المحلي على هذا الجهاز. الخطوات الكاملة في README.',
+    supabaseSteps:'Nova مربوط افتراضيًا بمشروع Supabase بتاعك (Nova AI)، فإنشاء الحساب يدخّلك التطبيق مباشرة من غير أي تأكيد على البريد، وتسجيل الدخول بالبريد وكلمة المرور يدخّلك فورًا كمان. تقدر تغيّر المشروع من الخانات تحت واضغط «حفظ واختبار الاتصال»، أو تضغط «حذف ربط Supabase» للرجوع للحساب المحلي على هذا الجهاز. الخطوات الكاملة في README.',
     supabaseAuthNote:'من مشروعك في Supabase: Project Settings ثم API. لا تستخدم service_role key أبدًا هنا.',
     supabaseSaved:'تمام! تم ربط Supabase وحفظ الإعدادات. دلوقتي إنشاء الحساب وتسجيل الدخول بالبريد وكلمة المرور هيشتغلوا من Supabase، وزر جوجل كمان بعد الاستضافة على https.',
     supabaseCleared:'تم حذف ربط Supabase. رجعنا للدخول المحلي على هذا الجهاز.',
@@ -1254,7 +1657,7 @@ var I18N = {
     errRateLimit:'طلبات كتير في وقت قصير (حد Supabase المؤقت). استنى دقيقة وجرّب تاني.',
     errSupabaseUrl:'رابط Supabase مش صحيح. الصق Project URL كامل بالشكل https://xxxx.supabase.co من Project Settings ثم API.',
     errSupabaseKey:'مفتاح Supabase مش صحيح أو ملوش صلاحية. الصق anon key (أو publishable key) من Project Settings ثم API، وما تستخدمش service_role key أبدًا.',
-    errSupabaseNetwork:'مش قادر أوصل لـ Supabase دلوقتي. اتأكد من الإنترنت ومن Project URL وجرّب تاني. ولو عايز تدخل فورًا، احذف ربط Supabase من قسم الربط تحت وهيشتغل الحساب المحلي.',
+    errSupabaseNetwork:'مش قادر أوصل لـ Supabase دلوقتي (الطلب وقف بعد مهلة عشان ما يعلّقش). اتأكد من الإنترنت وجرّب تاني — أو اضغط «الدخول كضيف» فوق وهتدخل فورًا من غير حساب ومن غير إنترنت.',
     errSupabaseGeneric:'Supabase رد بخطأ أثناء الطلب. جرّب تاني بعد شوية، واتأكد إن Email مفعّل في Authentication ثم Providers.',
     sbConnected:'الاتصال بـ Supabase شغال',
     sbEmailOn:'الدخول بالبريد: مفعّل', sbEmailOff:'الدخول بالبريد: مقفول — فعّله من Authentication ثم Providers ثم Email',
@@ -1294,16 +1697,16 @@ var I18N = {
     settingsSub:'All keys are stored only in your browser and sent only to the service itself.',
     geminiKey:'Gemini API key', geminiKeyNote:'Get a free key from Google AI Studio (aistudio.google.com/apikey). Without it, Nova runs in local demo mode.',
     geminiModel:'Gemini model', supabaseUrl:'Supabase Project URL', supabaseKey:'Supabase anon key',
-    supabaseNote:'Nova is connected by default to your Supabase project (Nova AI) for email/password sign-in. For sync, run supabase/schema.sql (v8) in the project first, sign in through Supabase, and enable sync — it never runs with a local account or the key alone. You can change the project here or clear it to return to a local account.',
+    supabaseNote:'Nova is connected by default to your Supabase project (Nova AI) for email/password sign-in. For sync, run supabase/schema.sql (v9) in the project first, sign in through Supabase, and enable sync — it never runs with a local account or the key alone. You can change the project here or clear it to return to a local account.',
     testConn:'Test connection', syncToggle:'Supabase sync', syncToggleNote:'Only the signed-in Supabase account, protected by RLS',
     styleLabel:'Reply style', brief:'Brief', balanced:'Balanced', detailed:'Detailed',
     clearAll:'Delete all conversations', exportData:'Export conversations JSON', save:'Save settings',
     saved:'Settings saved', testing:'Testing…', connOk:'Connection works', connFail:'Connection failed: ',
     needKey:'Enter the key first', needSupabase:'Enter the project URL and key first',
     syncing:'Syncing…', synced:'Synced', syncFail:'Sync failed: ', syncOff:'Sync is off',
-    syncNeedsLogin:'Secure sync needs a Supabase sign-in (email/password or Google). It never runs with a local account or the anon key alone.',
-    syncSchema:'The sync table is missing or still on the old schema. Run supabase/schema.sql from the v8 ZIP in the Supabase SQL Editor, then sync again.',
-    syncDenied:'Supabase refused the sync. Make sure you are signed in through Supabase and ran the v8 schema.sql with RLS policies.',
+    syncNeedsLogin:'Secure sync needs a Supabase sign-in (email/password or Google). It never runs in guest mode, with a local account, or with the anon key alone. Guest chats stay on this device.',
+    syncSchema:'The sync table is missing or still on the old schema. Run supabase/schema.sql from the v9 ZIP in the Supabase SQL Editor, then sync again.',
+    syncDenied:'Supabase refused the sync. Make sure you are signed in through Supabase and ran the v9 schema.sql with RLS policies.',
     syncNetwork:'Could not reach Supabase for sync right now. Check your connection and try again.',
     attach:'Attach image', send:'Send', sources:'Sources',
     demoNote:'You are in local demo mode. Add a Gemini API key in Settings for full AI.',
@@ -1325,14 +1728,19 @@ var I18N = {
     errNetwork:'Could not reach Google right now. Check your internet connection and try again.',
     errGemini:'Google returned an error during the request. Try again shortly.',
     errGeneric:'Something went wrong generating the reply. Please try again.',
-    authSub:'Sign in to continue to your AI assistant', login:'Sign in', signup:'Create account',
+    authSub:'Continue as guest instantly, or sign in with your account', login:'Sign in', signup:'Create account',
+    guestBtn:'Continue as guest',
+    guestNote:'Enters instantly with no account and no internet — your chats are saved on this device, and you can sign in with an account later from the sidebar.',
+    orAccount:'or with your account', guestName:'Guest', guestLine:'Guest mode',
+    guestWelcome:'Welcome to Nova AI — you are now in guest mode',
+    guestAccount:'Sign in with an account',
     nameLabel:'Name', namePh:'Your name', emailLabel:'Email', passwordLabel:'Password',
     show:'Show', hide:'Hide', or:'or', googleLogin:'Sign in with Google',
     googleNote:'The Google button is ready, but it will not work until the Google provider is enabled in the Supabase project and Nova is hosted on http/https. Email sign-in works now.',
     authLocalNote:'Want a local account on this device only? Open “Connect Supabase” below and press “Remove Supabase connection” — sign-in becomes local, stored only in your browser, password hashed, never plain text.',
     supabaseLink:'Connect Supabase (email/password + Google)', supabaseSave:'Save & test connection',
     supabaseClear:'Remove Supabase connection',
-    supabaseSteps:'Nova is connected by default to your Supabase project (Nova AI), so account creation and email/password sign-in work right away — after signing up, confirm your email from the message you receive, then sign in. You can change the project in the fields below and press “Save & test connection”, or press “Remove Supabase connection” to go back to a local account on this device. Full steps are in the README.',
+    supabaseSteps:'Nova is connected by default to your Supabase project (Nova AI), so creating an account enters the app directly with no email confirmation, and email/password sign-in enters instantly too. You can change the project in the fields below and press “Save & test connection”, or press “Remove Supabase connection” to go back to a local account on this device. Full steps are in the README.',
     supabaseAuthNote:'From your Supabase project: Project Settings, then API. Never use the service_role key here.',
     supabaseSaved:'Done! Supabase is connected and saved. Account creation and email/password sign-in now run through Supabase, and Google too once hosted on https.',
     supabaseCleared:'Supabase connection removed. Back to the local account on this device.',
@@ -1355,7 +1763,7 @@ var I18N = {
     errRateLimit:'Too many requests in a short time (temporary Supabase limit). Wait a minute and try again.',
     errSupabaseUrl:'The Supabase URL is not valid. Paste the full Project URL like https://xxxx.supabase.co from Project Settings > API.',
     errSupabaseKey:'The Supabase key is invalid or has no access. Paste the anon key (or publishable key) from Project Settings > API — never the service_role key.',
-    errSupabaseNetwork:'Could not reach Supabase right now. Check your internet and the Project URL, then try again. To sign in immediately, remove the Supabase connection below and the local account will work.',
+    errSupabaseNetwork:'Could not reach Supabase right now (the request timed out instead of hanging). Check your internet and try again — or press “Continue as guest” above to enter instantly with no account.',
     errSupabaseGeneric:'Supabase returned an error during the request. Try again shortly, and make sure Email is enabled under Authentication > Providers.',
     sbConnected:'Supabase connection works',
     sbEmailOn:'Email sign-in: enabled', sbEmailOff:'Email sign-in: disabled — enable it under Authentication > Providers > Email',
@@ -1566,6 +1974,14 @@ function saveUsers(users){ return store.set(LS_USERS, JSON.stringify(users)); }
 function loadSession(){
   var s = loadJSON(LS_SESSION, null);
   if (!s || typeof s !== 'object' || Array.isArray(s)) return null;
+  if (s.provider === 'guest'){
+    /* Guest sessions have no email by design and persist like any other
+       session, so reopening Nova returns straight to guest mode. */
+    if (typeof s.name !== 'string' || !s.name) s.name = t().guestName;
+    if (typeof s.email !== 'string') s.email = '';
+    s.userId = '';
+    return s;
+  }
   if (typeof s.email !== 'string' || !s.email) return null;
   if (typeof s.name !== 'string' || !s.name) s.name = s.email.split('@')[0];
   if (['local', 'google', 'supabase'].indexOf(s.provider) < 0) s.provider = 'local';
@@ -1729,12 +2145,42 @@ function validateSupabaseConfig(rawUrl, rawKey){
   }
   return {url: url, key: key};
 }
+/* Hard timeout for every auth request: a blackholed network must surface
+   as a clear Arabic error within seconds, never as a submit button stuck
+   disabled on «جارٍ التحقق…» forever (the dead-buttons report). */
+function fetchWithTimeout(url, options, ms){
+  var opts = options || {};
+  var controller = null;
+  try {
+    if (typeof AbortController !== 'undefined'){
+      controller = new AbortController();
+      opts.signal = controller.signal;
+    }
+  } catch(e){ controller = null; }
+  var timer = null;
+  var timeout = new Promise(function(_resolve, reject){
+    timer = setTimeout(function(){
+      if (controller){ try { controller.abort(); } catch(e){} }
+      var err = new Error('timeout');
+      err.status = 0;
+      err.code = 'timeout';
+      reject(err);
+    }, ms || 12000);
+  });
+  return Promise.race([fetch(url, opts), timeout]).then(function(res){
+    if (timer) clearTimeout(timer);
+    return res;
+  }, function(err){
+    if (timer) clearTimeout(timer);
+    throw err;
+  });
+}
 /* Real check against the project's Auth settings: proves URL + key work and
    reports whether Email / Google providers and email confirmation are on. */
 function testSupabaseConnection(url, key){
-  return fetch(url + '/auth/v1/settings', {
+  return fetchWithTimeout(url + '/auth/v1/settings', {
     headers: {'apikey': key, 'Authorization': 'Bearer ' + key}
-  }).then(function(res){
+  }, 12000).then(function(res){
     return res.json().catch(function(){ return {}; }).then(function(data){
       if (!res.ok){
         var err = new Error('HTTP ' + res.status);
@@ -1773,11 +2219,17 @@ function renderAuthState(){
     row.style.display = currentUser ? 'flex' : 'none';
     if (currentUser){
       document.getElementById('userName').textContent = currentUser.name;
-      document.getElementById('userEmail').textContent = currentUser.email;
+      document.getElementById('userEmail').textContent =
+        currentUser.provider === 'guest' ? t().guestLine : currentUser.email;
       document.getElementById('userAvatar').textContent =
         (currentUser.name || currentUser.email || 'N').trim().charAt(0).toUpperCase();
       document.getElementById('logoutBtn').setAttribute('aria-label', t().logout);
     }
+  }
+  var guestAccountBtn = document.getElementById('guestAccountBtn');
+  if (guestAccountBtn){
+    guestAccountBtn.style.display =
+      currentUser && currentUser.provider === 'guest' ? 'flex' : 'none';
   }
   var backend = document.getElementById('authBackend');
   var backendText = document.getElementById('authBackendText');
@@ -1817,7 +2269,9 @@ function enterApp(user, toastMsg){
   }
   if (toastMsg) toast(toastMsg);
   if (!persisted || !storagePersistent) toast(t().storageSessionOnly);
-  if (settings.sync) syncSupabase(false);
+  /* Guest chats live on this device only; sync needs a real Supabase
+     account session and refuses guest/local sessions by design. */
+  if (settings.sync && user.provider !== 'guest') syncSupabase(false);
 }
 function supabaseAuthErrorText(err){
   var code = (err && err.code) || '';
@@ -1838,14 +2292,14 @@ function supabaseAuthErrorText(err){
   return t().errSupabaseGeneric + (err.apiMsg ? ' (' + err.apiMsg + ')' : '');
 }
 function supabaseAuthRequest(path, body){
-  return fetch(supabaseAuthBase() + path, {
+  return fetchWithTimeout(supabaseAuthBase() + path, {
     method: 'POST',
     headers: {
       'apikey': settings.supabaseKey.trim(),
       'Content-Type': 'application/json'
     },
     body: JSON.stringify(body)
-  }).then(function(res){
+  }, 12000).then(function(res){
     return res.json().catch(function(){ return {}; }).then(function(data){
       if (!res.ok){
         var err = new Error('HTTP ' + res.status);
@@ -1885,6 +2339,8 @@ function handleSupabaseAuth(email, password, name, done){
       data: {name: name || email.split('@')[0], full_name: name || email.split('@')[0]}
     }).then(function(data){
       done();
+      /* Confirm email is off in the project, so signup returns a session
+         immediately: enter the app directly, no confirmation message. */
       if (data && data.access_token){
         document.getElementById('authPassword').value = '';
         enterApp(sessionFromSupabase(data, name, email), t().accountCreated);
@@ -1896,7 +2352,8 @@ function handleSupabaseAuth(email, password, name, done){
         setAuthMode('login');
         return;
       }
-      /* Account created, email confirmation pending. */
+      /* Only if a project still requires email confirmation (no session
+         returned): explain in Arabic instead of entering silently. */
       document.getElementById('authPassword').value = '';
       setAuthMode('login');
       showAuthMsg(t().confirmEmail, 'ok');
@@ -1972,6 +2429,13 @@ function handleAuthSubmit(e){
     submitBtn.disabled = true;
     showAuthMsg(t().authBusy, 'info');
     var done = function(){ authBusy = false; submitBtn.disabled = false; };
+    /* Watchdog: the submit button can never stay disabled and silent. */
+    setTimeout(function(){
+      if (authBusy){
+        done();
+        showAuthMsg(t().errSupabaseNetwork);
+      }
+    }, 20000);
     if (supabaseConfigured()){
       var cfg = validateSupabaseConfig(settings.supabaseUrl, settings.supabaseKey);
       if (cfg.error){
@@ -2126,6 +2590,7 @@ function handleLogout(){
   var user = currentUser;
   currentUser = null;
   window.__novaCurrentUser = null;
+  window.__novaLastGuestAt = 0;
   store.remove(LS_SESSION);
   if (user && (user.provider === 'google' || user.provider === 'supabase') && user.accessToken &&
       settings.supabaseUrl.trim() && settings.supabaseKey.trim()){
@@ -3132,8 +3597,22 @@ function wireAuth(){
     document.getElementById('authSupabaseToggle').addEventListener('click', function(){
       document.getElementById('authSupabaseFields').classList.toggle('open');
     });
+    /* Guest entry fallback if the auth core somehow did not run. */
+    var guestBtnFallback = document.getElementById('guestBtn');
+    if (guestBtnFallback) guestBtnFallback.addEventListener('click', function(){
+      var now = Date.now();
+      if (window.__novaLastGuestAt && now - window.__novaLastGuestAt < 900) return;
+      window.__novaLastGuestAt = now;
+      enterApp({
+        name: t().guestName, email: '', provider: 'guest',
+        guestId: 'g' + now.toString(36) + Math.random().toString(36).slice(2, 8),
+        loginAt: now
+      }, t().guestWelcome);
+    });
   }
   document.getElementById('logoutBtn').addEventListener('click', handleLogout);
+  var guestAccountBtn = document.getElementById('guestAccountBtn');
+  if (guestAccountBtn) guestAccountBtn.addEventListener('click', handleLogout);
   document.getElementById('authSupabaseSave').addEventListener('click', function(){
     var btn = this;
     var status = document.getElementById('authSupabaseStatus');
