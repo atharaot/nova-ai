@@ -256,7 +256,7 @@ html[dir="rtl"] .userMeta .uEmail{text-align:right}
 .noJs{background:rgba(248,113,113,.13);border:1px solid rgba(248,113,113,.5);color:#fca5a5;border-radius:16px;padding:16px;font-size:14.5px;font-weight:700;line-height:1.9;text-align:center;margin-bottom:18px}
 </style>
 <script>
-/* ===== Nova boot (v10) — the very first script on the page, written in
+/* ===== Nova boot (v11) — the very first script on the page, written in
    plain ES5 (var/function only: no arrow functions, template literals,
    optional chaining, nullish coalescing, classes, or async/await) so it
    parses and runs even in very old browsers. It has four jobs:
@@ -901,7 +901,7 @@ window.__novaBootReady = true;
       <button id="guestAccountBtn" type="button" onclick="return novaAccountClick(event)"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg><span data-i18n="guestAccount">تسجيل الدخول بحساب</span></button>
       <button class="sideBtn" id="syncBtn" type="button"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.6-6.4M21 3v6h-6"/></svg><span>مزامنة الآن</span></button>
       <button class="sideBtn" id="settingsBtn" type="button"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M4.9 4.9l2.1 2.1m10 10 2.1 2.1m0-14.2-2.1 2.1m-10 10-2.1 2.1"/></svg><span>الإعدادات</span></button>
-      <div class="sideVersion">Nova AI · 2026-12-18 · v10</div>
+      <div class="sideVersion">Nova AI · 2026-12-18 · v11</div>
     </div>
   </aside>
   <main id="main">
@@ -1015,12 +1015,12 @@ window.__novaBootReady = true;
       <div id="authSupabaseStatus" role="status"></div>
     </div>
     <p class="authNote" data-i18n="authLocalNote">عايز حسابًا محليًا على هذا الجهاز بس؟ افتح «ربط Supabase» تحت واضغط «حذف ربط Supabase» — هيرجع الدخول محليًا، يُحفظ في متصفحك فقط، وكلمة المرور مشفّرة (hash) لا نصًا صريحًا.</p>
-    <p class="versionLine" id="novaVersion">Nova AI · الإصدار <b>2026-12-18 · v10</b> — مربوط بمشروع Supabase بتاعك</p>
+    <p class="versionLine" id="novaVersion">Nova AI · الإصدار <b>2026-12-18 · v11</b> — مربوط بمشروع Supabase بتاعك</p>
   </div>
 </div>
 
 <script>
-/* ===== Nova guest micro-fallback (v10) — the smallest possible independent
+/* ===== Nova guest micro-fallback (v11) — the smallest possible independent
    script, placed before every other script. It knows exactly one job:
    the big «الدخول كضيف» button must enter Nova even if the auth core and
    the main app script both fail to parse or run, if localStorage is
@@ -1126,7 +1126,7 @@ window.setTimeout(function(){
 </script>
 
 <script>
-/* ===== Nova auth core (v10) — runs BEFORE the main app script and is fully
+/* ===== Nova auth core (v11) — runs BEFORE the main app script and is fully
    self-contained: tab switching, local sign-up/sign-in, Supabase email
    sign-in, and the Google button keep working even if every other part of
    the page fails to load or initialize. Click handling uses capture-phase
@@ -1134,7 +1134,7 @@ window.setTimeout(function(){
    can never leave these buttons silently dead. ===== */
 (function(){
 'use strict';
-var VERSION = '2026-12-18 · v10';
+var VERSION = '2026-12-18 · v11';
 var LS_SETTINGS = 'nova_settings_v1';
 var LS_USERS = 'nova_users_v1';
 var LS_SESSION = 'nova_session_v1';
@@ -2083,7 +2083,7 @@ window.__novaAuthCore = {
 };
 safe(function(){
   var versionEl = $('novaVersion');
-  if (versionEl && versionEl.textContent.indexOf('v10') < 0){
+  if (versionEl && versionEl.textContent.indexOf('v11') < 0){
     versionEl.textContent = 'Nova AI · ' + VERSION;
   }
 });
@@ -2132,7 +2132,7 @@ window.setTimeout(function(){
 
     <div class="apiSection" id="apiSection">
       <h3 data-i18n="apiSectionTitle">تفعيل الذكاء الكامل (Gemini API)</h3>
-      <p class="apiSteps" data-i18n="apiSteps">١) احصل على مفتاح مجاني من Google AI Studio بحساب جوجل بتاعك. ٢) الصقه هنا واختر النموذج. ٣) اضغط «اختبار الاتصال» — لو نجح هيتحفظ المفتاح تلقائيًا ويشتغل الذكاء الحقيقي في كل الأوضاع.</p>
+      <p class="apiSteps" data-i18n="apiSteps">١) احصل على مفتاح مجاني من Google AI Studio بحساب جوجل بتاعك. ٢) الصقه هنا — Nova هيجيب النماذج المتاحة لمفتاحك تلقائيًا ويختار أفضل Flash متاح في الخطة المجانية. ٣) اضغط «اختبار الاتصال» — لو نجح هيتحفظ المفتاح تلقائيًا ويشتغل الذكاء الحقيقي في كل الأوضاع.</p>
       <a class="apiLink" href="https://aistudio.google.com/apikey" target="_blank" rel="noreferrer" data-i18n="getKey">احصل على مفتاح مجاني من Google AI Studio ↗</a>
       <div class="field">
         <label for="setGeminiKey" data-i18n="geminiKey">مفتاح Gemini API</label>
@@ -2146,6 +2146,7 @@ window.setTimeout(function(){
           <option value="gemini-2.5-pro">Gemini 2.5 Pro — الأذكى للمهام الصعبة</option>
           <option value="gemini-2.5-flash-lite">Gemini 2.5 Flash-Lite — الأسرع والأخف</option>
         </select>
+        <div class="note" data-i18n="modelAutoNote">أول ما تلصق المفتاح، Nova بيجيب من Google قائمة النماذج المتاحة لمفتاحك فعليًا ويملأ القائمة بها، ولو النموذج المحفوظ مش متاح بيختار أفضل Flash متاح تلقائيًا.</div>
       </div>
       <div class="field">
         <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
@@ -2228,7 +2229,7 @@ var I18N = {
     settingsSub:'كل المفاتيح تُحفظ محليًا في متصفحك فقط ولا تُرسل لأي مكان إلا للخدمة نفسها.',
     geminiKey:'مفتاح Gemini API', geminiKeyNote:'احصل على مفتاح مجاني من Google AI Studio (aistudio.google.com/apikey). بدونه يعمل Nova في الوضع التجريبي المحلي.',
     geminiModel:'نموذج Gemini', supabaseUrl:'Supabase Project URL', supabaseKey:'Supabase anon key',
-    supabaseNote:'Nova مربوط افتراضيًا بمشروع Supabase بتاعك (Nova AI) لتسجيل الدخول بالبريد وكلمة المرور. للمزامنة شغّل ملف supabase/schema.sql (v10) في المشروع أولًا، وسجّل دخولك عبر Supabase وفعّل المزامنة — لا تعمل بالحساب المحلي ولا بالمفتاح وحده. تقدر تغيّر المشروع من الخانات دي أو تمسحها وترجع للحساب المحلي.',
+    supabaseNote:'Nova مربوط افتراضيًا بمشروع Supabase بتاعك (Nova AI) لتسجيل الدخول بالبريد وكلمة المرور. للمزامنة شغّل ملف supabase/schema.sql (v11) في المشروع أولًا، وسجّل دخولك عبر Supabase وفعّل المزامنة — لا تعمل بالحساب المحلي ولا بالمفتاح وحده. تقدر تغيّر المشروع من الخانات دي أو تمسحها وترجع للحساب المحلي.',
     testConn:'اختبار الاتصال', syncToggle:'مزامنة Supabase', syncToggleNote:'محادثات حساب Supabase المسجل فقط، محمية بـ RLS',
     styleLabel:'أسلوب الرد', brief:'مختصر', balanced:'متوازن', detailed:'مفصّل',
     clearAll:'حذف كل المحادثات', exportData:'تصدير المحادثات JSON', save:'حفظ الإعدادات',
@@ -2236,8 +2237,8 @@ var I18N = {
     needKey:'أدخل المفتاح أولًا', needSupabase:'أدخل رابط المشروع والمفتاح أولًا',
     syncing:'جارٍ المزامنة…', synced:'تمت المزامنة', syncFail:'فشلت المزامنة: ', syncOff:'المزامنة غير مفعّلة',
     syncNeedsLogin:'المزامنة الآمنة تحتاج تسجيل دخول عبر Supabase (بريد وكلمة مرور أو جوجل)، ولا تعمل بوضع الضيف ولا بالحساب المحلي ولا بمفتاح anon وحده. محادثات الضيف بتفضل على الجهاز ده. سجّل دخولك بحساب Supabase من الشريط الجانبي وجرّب المزامنة تاني.',
-    syncSchema:'جدول المزامنة مش جاهز أو لسه بالنسخة القديمة. افتح Supabase ثم SQL Editor وشغّل ملف supabase/schema.sql من ZIP v10، وبعدين جرّب المزامنة تاني.',
-    syncDenied:'Supabase رفض المزامنة. اتأكد إنك مسجل دخول بحساب Supabase وإنك شغّلت schema.sql (v10) بسياسات RLS، وبعدين جرّب تاني.',
+    syncSchema:'جدول المزامنة مش جاهز أو لسه بالنسخة القديمة. افتح Supabase ثم SQL Editor وشغّل ملف supabase/schema.sql من ZIP v11، وبعدين جرّب المزامنة تاني.',
+    syncDenied:'Supabase رفض المزامنة. اتأكد إنك مسجل دخول بحساب Supabase وإنك شغّلت schema.sql (v11) بسياسات RLS، وبعدين جرّب تاني.',
     syncNetwork:'مش قادر أوصل لـ Supabase للمزامنة دلوقتي. اتأكد من الإنترنت وجرّب تاني.',
     attach:'إرفاق صورة', send:'إرسال', sources:'المصادر',
     demoNote:'أنت في الوضع التجريبي المحلي. أضف مفتاح Gemini API من الإعدادات لتفعيل الذكاء الكامل.',
@@ -2245,7 +2246,7 @@ var I18N = {
     activateTitle:'الردود الحالية من الوضع التجريبي المحلي',
     activateText:'أضف مفتاح Gemini API المجاني بتاعك عشان Nova يرد بذكاء Gemini الحقيقي في كل الأوضاع: عام وكتابة وبرمجة وأفكار وصور.',
     apiSectionTitle:'تفعيل الذكاء الكامل (Gemini API)',
-    apiSteps:'١) احصل على مفتاح مجاني من Google AI Studio بحساب جوجل بتاعك. ٢) الصقه هنا واختر النموذج. ٣) اضغط «اختبار الاتصال» — لو نجح هيتحفظ المفتاح تلقائيًا ويشتغل الذكاء الحقيقي في كل الأوضاع.',
+    apiSteps:'١) احصل على مفتاح مجاني من Google AI Studio بحساب جوجل بتاعك. ٢) الصقه هنا — Nova هيجيب النماذج المتاحة لمفتاحك تلقائيًا ويختار أفضل Flash متاح في الخطة المجانية. ٣) اضغط «اختبار الاتصال» — لو نجح هيتحفظ المفتاح تلقائيًا ويشتغل الذكاء الحقيقي في كل الأوضاع.',
     getKey:'احصل على مفتاح مجاني من Google AI Studio ↗',
     keyLocalOnly:'المفتاح بيتحفظ في متصفحك على جهازك فقط (localStorage)، ومش موجود أبدًا داخل ملف ZIP ولا بيتبعت لأي مكان غير Google مباشرة.',
     modelFast:'سريع ومتوازن (موصى به)', modelPro:'الأذكى للمهام الصعبة', modelLite:'الأسرع والأخف',
@@ -2254,7 +2255,11 @@ var I18N = {
     statusUnverified:'فيه مفتاح محفوظ لكن لسه ما اتأكدناش منه — اضغط «اختبار الاتصال».',
     testOkSaved:'تمام! المفتاح صالح واتحفظ في متصفحك، والذكاء الكامل بقى شغال.',
     errInvalidKey:'المفتاح غير صالح أو ملوش صلاحية. اتأكد إنك نسخته كامل من Google AI Studio من غير مسافات، وجرّب تاني.',
-    errModel:'النموذج المختار مش متاح لمفتاحك. اختر نموذج تاني من القائمة وجرّب تاني.',
+    errModel:'النموذج المختار مش متاح لمفتاحك. افتح الإعدادات واضغط «اختبار الاتصال» وNova هيختار نموذج Flash متاحًا لمفتاحك تلقائيًا.',
+    modelAutoNote:'أول ما تلصق المفتاح، Nova بيجيب من Google قائمة النماذج المتاحة لمفتاحك فعليًا ويملأ القائمة بها، ولو النموذج المحفوظ مش متاح بيختار أفضل Flash متاح تلقائيًا.',
+    modelsLoading:'جارٍ جلب النماذج المتاحة لمفتاحك من Google…',
+    modelsFound:'لقينا {n} نموذج متاح لمفتاحك وحطيناهم في القائمة.',
+    modelSwitched:'النموذج اللي كان مختار ({old}) مش متاح لمفتاحك، فاخترنا {model} تلقائيًا — وهو متاح لمفتاحك في الخطة المجانية.',
     errQuota:'وصلت لحد الاستخدام المجاني مؤقتًا (Quota). استنى شوية وجرّب تاني، أو راجع حدود مشروعك في Google AI Studio.',
     errNetwork:'مش قادر أوصل لـ Google دلوقتي. اتأكد من اتصال الإنترنت وجرّب تاني.',
     errGemini:'Google ردت بخطأ أثناء الطلب. جرّب تاني بعد شوية.',
@@ -2334,7 +2339,7 @@ var I18N = {
     settingsSub:'All keys are stored only in your browser and sent only to the service itself.',
     geminiKey:'Gemini API key', geminiKeyNote:'Get a free key from Google AI Studio (aistudio.google.com/apikey). Without it, Nova runs in local demo mode.',
     geminiModel:'Gemini model', supabaseUrl:'Supabase Project URL', supabaseKey:'Supabase anon key',
-    supabaseNote:'Nova is connected by default to your Supabase project (Nova AI) for email/password sign-in. For sync, run supabase/schema.sql (v10) in the project first, sign in through Supabase, and enable sync — it never runs with a local account or the key alone. You can change the project here or clear it to return to a local account.',
+    supabaseNote:'Nova is connected by default to your Supabase project (Nova AI) for email/password sign-in. For sync, run supabase/schema.sql (v11) in the project first, sign in through Supabase, and enable sync — it never runs with a local account or the key alone. You can change the project here or clear it to return to a local account.',
     testConn:'Test connection', syncToggle:'Supabase sync', syncToggleNote:'Only the signed-in Supabase account, protected by RLS',
     styleLabel:'Reply style', brief:'Brief', balanced:'Balanced', detailed:'Detailed',
     clearAll:'Delete all conversations', exportData:'Export conversations JSON', save:'Save settings',
@@ -2342,8 +2347,8 @@ var I18N = {
     needKey:'Enter the key first', needSupabase:'Enter the project URL and key first',
     syncing:'Syncing…', synced:'Synced', syncFail:'Sync failed: ', syncOff:'Sync is off',
     syncNeedsLogin:'Secure sync needs a Supabase sign-in (email/password or Google). It never runs in guest mode, with a local account, or with the anon key alone. Guest chats stay on this device.',
-    syncSchema:'The sync table is missing or still on the old schema. Run supabase/schema.sql from the v10 ZIP in the Supabase SQL Editor, then sync again.',
-    syncDenied:'Supabase refused the sync. Make sure you are signed in through Supabase and ran the v10 schema.sql with RLS policies.',
+    syncSchema:'The sync table is missing or still on the old schema. Run supabase/schema.sql from the v11 ZIP in the Supabase SQL Editor, then sync again.',
+    syncDenied:'Supabase refused the sync. Make sure you are signed in through Supabase and ran the v11 schema.sql with RLS policies.',
     syncNetwork:'Could not reach Supabase for sync right now. Check your connection and try again.',
     attach:'Attach image', send:'Send', sources:'Sources',
     demoNote:'You are in local demo mode. Add a Gemini API key in Settings for full AI.',
@@ -2351,7 +2356,7 @@ var I18N = {
     activateTitle:'Replies currently come from local demo mode',
     activateText:'Add your free Gemini API key so Nova answers with real Gemini intelligence in every mode: general, writing, coding, ideas, and images.',
     apiSectionTitle:'Activate full AI (Gemini API)',
-    apiSteps:'1) Get a free key from Google AI Studio with your Google account. 2) Paste it here and pick a model. 3) Press "Test connection" — on success the key is saved automatically and real AI turns on in every mode.',
+    apiSteps:'1) Get a free key from Google AI Studio with your Google account. 2) Paste it here — Nova fetches the models actually available to your key and picks the best free-tier Flash automatically. 3) Press "Test connection" — on success the key is saved automatically and real AI turns on in every mode.',
     getKey:'Get a free key from Google AI Studio ↗',
     keyLocalOnly:'The key is stored only in your browser on this device (localStorage). It is never inside the ZIP file and is sent only to Google directly.',
     modelFast:'Fast and balanced (recommended)', modelPro:'Smartest for hard tasks', modelLite:'Fastest and lightest',
@@ -2360,7 +2365,11 @@ var I18N = {
     statusUnverified:'A key is saved but not verified yet — press "Test connection".',
     testOkSaved:'Done! The key is valid and saved in your browser — full AI is now on.',
     errInvalidKey:'This key is invalid or has no access. Make sure you copied it fully from Google AI Studio with no spaces, then try again.',
-    errModel:'The selected model is not available for your key. Pick another model and try again.',
+    errModel:'The selected model is not available for your key. Open Settings and press "Test connection" — Nova will pick an available Flash model for your key automatically.',
+    modelAutoNote:'As soon as you paste your key, Nova fetches from Google the models actually available to it and fills this list; if the saved model is unavailable it picks the best available Flash automatically.',
+    modelsLoading:'Fetching the models available to your key from Google…',
+    modelsFound:'Found {n} models available to your key and put them in the list.',
+    modelSwitched:'The previously selected model ({old}) is not available for your key, so we picked {model} automatically — it is available to your key on the free tier.',
     errQuota:'You hit the free usage limit for now (quota). Wait a bit and try again, or check your project limits in Google AI Studio.',
     errNetwork:'Could not reach Google right now. Check your internet connection and try again.',
     errGemini:'Google returned an error during the request. Try again shortly.',
@@ -2439,7 +2448,7 @@ var ICONS = {
   refresh:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.6-6.4M21 3v6h-6"/></svg>',
   copy:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>',
   up:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M7 10v12H4a1 1 0 0 1-1-1V11a1 1 0 0 1 1-1h3Zm0 0 4.2-7.2c1.5 0 2.8 1.2 2.8 2.7L13.4 10H20a2 2 0 0 1 2 2.4l-1.2 7A2 2 0 0 1 18.8 21H7"/></svg>',
-  down:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M17 14V2h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1h-3Zm0 0-4.2 7.2c-1.5 0-2.8-1.2-2.8-2.7l.6-4.5H4a2 2 0 0 1-2-2.4l1.2-7A2 2 0 0 1 5.2 3H17"/></svg>',
+  down:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M17 14V2h3a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1h-3Zm0 0-4.2 7.2c-1.5 0-2.8-1.2-2.8-2.7l.6-4.5H4a2 2 0 0 1-2-2.4l1.2-7A2 2 0 0 1 5.2 3H17"/></svg>',
   trash:'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2m3 0-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>',
   edit:'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.8 2.8 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg>',
   pin:'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 17v5M9 3h6l1 7 3 3H5l3-3 1-7Z"/></svg>',
@@ -3446,9 +3455,10 @@ function renderGeminiStatus(){
   st.textContent = state === 'real' ? t().statusReal : (state === 'unverified' ? t().statusUnverified : t().statusDemo);
   st.className = 'statusLine ' + (state === 'real' ? 'ok' : '');
 }
-function geminiErrorMessage(status){
-  if (status === 400 || status === 401 || status === 403) return t().errInvalidKey;
+function geminiErrorMessage(status, apiMessage){
+  if (apiMessage && /not found|not supported|not available|is not supported/i.test(apiMessage)) return t().errModel;
   if (status === 404) return t().errModel;
+  if (status === 400 || status === 401 || status === 403) return t().errInvalidKey;
   if (status === 429) return t().errQuota;
   if (!status) return t().errNetwork;
   return t().errGemini;
@@ -3457,6 +3467,88 @@ function geminiHttpError(status, apiMessage){
   var err = new Error(apiMessage || ('HTTP ' + status));
   err.status = status;
   return err;
+}
+/* ---------- Models actually available to the user's key (ListModels) ----------
+   The fixed shortlist used to offer models some keys cannot call (e.g. Pro
+   on the free tier), which failed with "model not available". Now, as soon
+   as a key is present, Nova asks Google which models that key can really
+   use (generateContent only), fills the picker with them, and auto-picks
+   the best free-tier Flash when the saved model is not among them. */
+var fetchedGeminiModels = null;
+var fetchedForKey = '';
+function isChatModelId(id){
+  var s = id.toLowerCase();
+  if (s.indexOf('gemini') !== 0) return false;
+  var bad = ['image','embedding','tts','audio','live','veo','imagen','aqa','robotics','computer-use','deep-research'];
+  for (var i = 0; i < bad.length; i++){ if (s.indexOf(bad[i]) >= 0) return false; }
+  return true;
+}
+function modelScore(id){
+  var s = id.toLowerCase();
+  var score = 0;
+  var m = s.match(/gemini-(\d+)\.(\d+)/);
+  if (m) score += parseInt(m[1], 10) * 100 + parseInt(m[2], 10) * 10;
+  if (s.indexOf('flash') >= 0) score += 50;
+  if (s.indexOf('flash-lite') >= 0) score -= 15;
+  if (s.indexOf('pro') >= 0) score += 5;
+  if (s.indexOf('preview') >= 0 || s.indexOf('exp') >= 0) score -= 25;
+  if (/-\d{2}-\d{2}$/.test(s) || /-\d{3}$/.test(s)) score -= 10;
+  if (s === 'gemini-2.5-flash') score += 40;
+  return score;
+}
+function pickBestModel(models){
+  var best = null;
+  models.forEach(function(m){
+    if (!best || modelScore(m.id) > modelScore(best.id)) best = m;
+  });
+  return best;
+}
+function fetchGeminiModels(key){
+  return fetch('https://generativelanguage.googleapis.com/v1beta/models?pageSize=200', {
+    headers: {'x-goog-api-key': key}
+  }).then(function(res){
+    return res.json().catch(function(){ return {}; }).then(function(data){
+      if (!res.ok) throw geminiHttpError(res.status, data && data.error && data.error.message);
+      var models = [];
+      (data.models || []).forEach(function(m){
+        var name = m && m.name ? String(m.name) : '';
+        var id = name.indexOf('models/') === 0 ? name.slice(7) : name;
+        var methods = (m && m.supportedGenerationMethods) || [];
+        if (id && methods.indexOf('generateContent') >= 0 && isChatModelId(id)){
+          models.push({id: id, label: (m.displayName ? String(m.displayName) : id)});
+        }
+      });
+      models.sort(function(a, b){ return modelScore(b.id) - modelScore(a.id); });
+      return models;
+    });
+  }, function(){ throw geminiHttpError(0, 'network'); });
+}
+function applyModelList(preferred){
+  var models = fetchedGeminiModels || [];
+  var chosen = preferred;
+  var switched = false;
+  if (models.length){
+    var available = models.some(function(m){ return m.id === preferred; });
+    if (!available){
+      chosen = pickBestModel(models).id;
+      switched = true;
+    }
+  }
+  renderModelOptions(chosen);
+  return {models: models, chosen: chosen, switched: switched, previous: preferred};
+}
+function refreshGeminiModels(key, preferred){
+  if (fetchedGeminiModels && fetchedForKey === key){
+    return Promise.resolve(applyModelList(preferred));
+  }
+  return fetchGeminiModels(key).then(function(models){
+    fetchedGeminiModels = models;
+    fetchedForKey = key;
+    return applyModelList(preferred);
+  });
+}
+function modelSwitchedText(info){
+  return t().modelSwitched.replace('{old}', info.previous).replace('{model}', info.chosen);
 }
 /* Real verification: a tiny generateContent call with the exact key+model
    the user entered, so success means chat will actually work. */
@@ -3480,6 +3572,29 @@ function testGeminiConnection(key, model){
   });
 }
 
+/* Test a model; if Google says it is not callable with this key (404),
+   switch to the best other available model and test that instead. */
+function testGeminiWithFallback(key, model, info){
+  return testGeminiConnection(key, model).then(function(){
+    return {info: info, model: model};
+  }, function(err){
+    var msg = (err && err.message) || '';
+    if (!err || !(err.status === 404 || /not found|not supported|not available/i.test(msg))) throw err;
+    fetchedGeminiModels = null;
+    fetchedForKey = '';
+    return refreshGeminiModels(key, model).then(function(info2){
+      var alt = pickBestModel((info2.models || []).filter(function(m){ return m.id !== model; }));
+      if (!alt) throw err;
+      var switched = {models: info2.models, chosen: alt.id, switched: true, previous: model};
+      var st = document.getElementById('geminiStatus');
+      if (st) st.textContent = modelSwitchedText(switched);
+      return testGeminiConnection(key, alt.id).then(function(){
+        return {info: switched, model: alt.id};
+      });
+    });
+  });
+}
+
 /* ---------- Gemini API (user's own key, direct from browser) ---------- */
 function systemPrompt(mode){
   var modes = {
@@ -3498,6 +3613,31 @@ function systemPrompt(mode){
 
 function geminiGenerate(conv, mode){
   var model = (settings.geminiModel || 'gemini-2.5-flash').trim();
+  return geminiGenerateWithModel(conv, mode, model).catch(function(err){
+    var msg = (err && err.message) || '';
+    var modelGone = err && (err.status === 404 || /not found|not supported|not available/i.test(msg));
+    if (!modelGone) throw err;
+    /* The saved model is not callable with this key: ask Google what is,
+       switch to the best available Flash, tell the user, and retry once
+       instead of failing the reply. */
+    fetchedGeminiModels = null;
+    fetchedForKey = '';
+    return refreshGeminiModels(settings.geminiKey.trim(), model).then(function(info){
+      var target = info.chosen;
+      if (!target || target === model){
+        var alt = pickBestModel((info.models || []).filter(function(m){ return m.id !== model; }));
+        if (!alt) throw err;
+        target = alt.id;
+        info = {models: info.models, chosen: target, switched: true, previous: model};
+      }
+      settings.geminiModel = target;
+      saveSettings();
+      toast(modelSwitchedText(info));
+      return geminiGenerateWithModel(conv, mode, target);
+    }, function(){ throw err; });
+  });
+}
+function geminiGenerateWithModel(conv, mode, model){
   var contents = conv.messages.slice(-24).map(function(m){
     var parts = [];
     if (m.imageData && m.role === 'user'){
@@ -4028,7 +4168,7 @@ function generate(conv){
     typewriter(conv, reply);
   }).catch(function(err){
     busy = false; updateSend();
-    var friendly = err && typeof err.status === 'number' ? geminiErrorMessage(err.status) : t().errGeneric;
+    var friendly = err && typeof err.status === 'number' ? geminiErrorMessage(err.status, err.message) : t().errGeneric;
     if (err && (err.status === 400 || err.status === 401 || err.status === 403) && settings.geminiVerified){
       settings.geminiVerified = false;
       saveSettings(); updateAiStatus();
@@ -4077,10 +4217,20 @@ var GEMINI_MODELS = [
   ['gemini-2.5-pro', 'Gemini 2.5 Pro', 'modelPro'],
   ['gemini-2.5-flash-lite', 'Gemini 2.5 Flash-Lite', 'modelLite']
 ];
-function renderModelOptions(){
+function renderModelOptions(preferred){
   var select = document.getElementById('setGeminiModel');
   if (!select) return;
-  var current = select.value || settings.geminiModel || 'gemini-2.5-flash';
+  var current = preferred || select.value || settings.geminiModel || 'gemini-2.5-flash';
+  if (fetchedGeminiModels && fetchedGeminiModels.length){
+    var best = pickBestModel(fetchedGeminiModels);
+    select.innerHTML = fetchedGeminiModels.map(function(m){
+      return '<option value="' + esc(m.id) + '">' + esc(m.label) +
+        (best && m.id === best.id ? ' — ' + esc(t().modelFast) : '') + '</option>';
+    }).join('');
+    select.value = fetchedGeminiModels.some(function(m){ return m.id === current; })
+      ? current : (best ? best.id : current);
+    return;
+  }
   var known = GEMINI_MODELS.some(function(m){ return m[0] === current; });
   select.innerHTML = GEMINI_MODELS.map(function(m){
     return '<option value="' + m[0] + '">' + m[1] + ' — ' + esc(t()[m[2]]) + '</option>';
@@ -4096,6 +4246,17 @@ function openSettings(focusApi){
   document.getElementById('setSupabaseKey').value = settings.supabaseKey;
   document.getElementById('setSync').classList.toggle('on', settings.sync);
   renderGeminiStatus();
+  if (settings.geminiKey.trim()){
+    refreshGeminiModels(settings.geminiKey.trim(), settings.geminiModel || 'gemini-2.5-flash')
+      .then(function(info){
+        if (info.switched){
+          settings.geminiModel = info.chosen;
+          saveSettings();
+          var st = document.getElementById('geminiStatus');
+          if (st){ st.textContent = modelSwitchedText(info); st.className = 'statusLine ok'; }
+        }
+      }).catch(function(){ /* keep the fixed shortlist if Google is unreachable */ });
+  }
   document.getElementById('supabaseStatus').textContent = '';
   renderSettingsSegs();
   document.getElementById('settingsOverlay').classList.add('open');
@@ -4443,7 +4604,40 @@ function init(){
     document.getElementById('settingsOverlay').classList.remove('open');
     renderSidebar(); renderChat(true);
     toast(t().saved);
+    if (newKey){
+      refreshGeminiModels(newKey, settings.geminiModel).then(function(info){
+        if (info.switched){
+          settings.geminiModel = info.chosen;
+          saveSettings();
+          toast(modelSwitchedText(info));
+        }
+      }).catch(function(){});
+    }
     syncSupabase(false);
+  });
+  var geminiKeyInput = document.getElementById('setGeminiKey');
+  var modelFetchTimer = null;
+  if (geminiKeyInput) geminiKeyInput.addEventListener('input', function(){
+    var key = geminiKeyInput.value.trim();
+    if (modelFetchTimer) clearTimeout(modelFetchTimer);
+    if (key.length < 20) return;
+    modelFetchTimer = setTimeout(function(){
+      if (geminiKeyInput.value.trim() !== key) return;
+      var st = document.getElementById('geminiStatus');
+      var preferred = document.getElementById('setGeminiModel').value.trim() ||
+        settings.geminiModel || 'gemini-2.5-flash';
+      if (st){ st.textContent = t().modelsLoading; st.className = 'statusLine'; }
+      refreshGeminiModels(key, preferred).then(function(info){
+        if (!st) return;
+        st.textContent = info.switched ? modelSwitchedText(info)
+          : t().modelsFound.replace('{n}', String(info.models.length));
+        st.className = 'statusLine ok';
+      }).catch(function(err){
+        if (!st) return;
+        st.textContent = geminiErrorMessage(err && err.status, err && err.message);
+        st.className = 'statusLine err';
+      });
+    }, 700);
   });
   document.getElementById('testGemini').addEventListener('click', function(){
     var btn = this;
@@ -4451,19 +4645,33 @@ function init(){
     var model = document.getElementById('setGeminiModel').value.trim() || 'gemini-2.5-flash';
     var st = document.getElementById('geminiStatus');
     if (!key){ st.textContent = t().needKey; st.className = 'statusLine err'; return; }
-    st.textContent = t().testing; st.className = 'statusLine';
+    st.textContent = t().modelsLoading; st.className = 'statusLine';
     btn.disabled = true;
-    testGeminiConnection(key, model).then(function(){
+    /* First ask Google which models this key can actually call; if the
+       picked one is not among them, switch to the best available Flash
+       instead of failing. Only a bad key stops here — a network hiccup
+       falls back to testing the picked model directly. */
+    refreshGeminiModels(key, model).then(function(info){
+      var useModel = info.chosen || model;
+      if (info.switched) st.textContent = modelSwitchedText(info);
+      else st.textContent = t().testing;
+      return testGeminiWithFallback(key, useModel, info);
+    }, function(err){
+      if (err && (err.status === 400 || err.status === 401 || err.status === 403)) throw err;
+      st.textContent = t().testing;
+      return testGeminiWithFallback(key, model, null);
+    }).then(function(result){
       btn.disabled = false;
       /* Success proves key+model work: save them locally right away so the
          banner disappears and every mode switches to real Gemini. */
       settings.geminiKey = key;
-      settings.geminiModel = model;
+      settings.geminiModel = result.model;
       settings.geminiVerified = true;
       saveSettings();
-      st.textContent = t().testOkSaved; st.className = 'statusLine ok';
+      var okText = (result.info && result.info.switched ? modelSwitchedText(result.info) + ' ' : '') + t().testOkSaved;
+      st.textContent = okText; st.className = 'statusLine ok';
       updateAiStatus(); renderChat(true);
-      toast(t().testOkSaved);
+      toast(okText);
     }).catch(function(err){
       btn.disabled = false;
       /* A failed test never overwrites a previously saved working key. */
@@ -4472,7 +4680,7 @@ function init(){
         settings.geminiVerified = false;
         saveSettings(); updateAiStatus();
       }
-      st.textContent = geminiErrorMessage(err && err.status); st.className = 'statusLine err';
+      st.textContent = geminiErrorMessage(err && err.status, err && err.message); st.className = 'statusLine err';
     });
   });
   document.getElementById('testSupabase').addEventListener('click', function(){
